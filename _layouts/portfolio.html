@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.name | escape }} — Software Engineer</title>
+  <title>{{ page.full_name | escape }} — Software Engineer</title>
   <meta name="description" content="{{ page.intro | escape }} Backend engineering, full-stack applications and AI workflows.">
   <meta name="theme-color" content="#f5f4ee">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page.name | escape }} — Software Engineer">
+  <meta property="og:title" content="{{ page.full_name | escape }} — Software Engineer">
   <meta property="og:description" content="{{ page.intro | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
   <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
@@ -29,7 +29,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
   </svg>
   <header class="site-header">
-    <a class="wordmark" href="#intro" aria-label="{{ page.name | escape }}, back to top"><span class="monogram" aria-hidden="true">p.</span><span>{{ page.short_name | escape }}<span class="wordmark-suffix"> / engineer</span></span></a>
+    <a class="wordmark" href="#intro" aria-label="{{ page.full_name | escape }}, back to top"><span class="monogram" aria-hidden="true">p.</span><span>{{ page.short_name | escape }}<span class="wordmark-suffix"> / engineer</span></span></a>
     <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main">
@@ -78,7 +78,7 @@
       <p class="project-footnote">Illustrations above are schematic previews. Project scope and implementation are documented in the linked repositories.</p>
     </section>
     <section class="section about-section" id="about" aria-labelledby="about-title" data-explore="about">
-      <div class="about-top"><div><p class="eyebrow">02 / Behind the work</p><h2 id="about-title">{{ page.name | escape }}.<br><span class="serif">Always building context.</span></h2></div><div class="about-copy">{{ content }}</div></div>
+      <div class="about-top"><div><p class="eyebrow">02 / Behind the work</p><h2 id="about-title">{{ page.full_name | escape }}.<br><span class="serif">Always building context.</span></h2></div><div class="about-copy">{{ content }}</div></div>
       <div class="toolkit-header"><h3>The toolkit</h3><p>{{ page.stack_intro | escape }}</p></div>
       <div class="toolkit">{% for group in page.stack %}<article class="tool-group"><svg class="icon tool-icon"><use href="#i-{{ group.icon }}"/></svg><h4>{{ group.name | escape }}</h4><ul class="tool-list">{% for tool in group.tools %}<li>{{ tool | escape }}</li>{% endfor %}</ul><p>{{ group.note | escape }}</p></article>{% endfor %}</div>
       <div class="focus-note"><svg class="icon"><use href="#i-workflow"/></svg><div><h3>{{ page.focus_title | escape }}</h3><p>{{ page.focus_description | escape }}</p></div><span class="tiny-label">Current focus</span></div>
@@ -87,6 +87,6 @@
     </section>
     <section class="contact-section section" id="contact" aria-labelledby="contact-title" data-explore="contact"><div><p class="eyebrow">03 / Next conversation</p><h2 id="contact-title">{{ page.contact_title | escape }}</h2><p>{{ page.contact_text | escape }}</p><div class="contact-actions"><a class="email-link" href="mailto:{{ page.email }}">{{ page.email | escape }} <svg class="icon"><use href="#i-external"/></svg></a><button id="copy-email" class="copy-button" type="button" data-email="{{ page.email }}" hidden>Copy email</button></div><p class="sr-only" id="copy-status" aria-live="polite"></p></div><div class="contact-stamp" aria-hidden="true"><span>Ideas in.</span><svg class="icon"><use href="#i-code"/></svg><span>Working software out.</span></div></section>
   </main>
-  <footer class="site-footer"><p>{{ page.name | escape }}<span class="muted"> · {{ page.location | escape }}</span></p><div><a href="{{ page.github }}">GitHub ↗</a><a href="{{ page.linkedin }}">LinkedIn ↗</a><a href="#intro">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><p>{{ page.full_name | escape }}<span class="muted"> · {{ page.location | escape }}</span></p><div><a href="{{ page.github }}">GitHub ↗</a><a href="{{ page.linkedin }}">LinkedIn ↗</a><a href="#intro">Back to top ↑</a></div></footer>
 </body>
 </html>
