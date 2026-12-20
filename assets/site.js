@@ -1,63 +1,141 @@
-/* Progressive enhancement only. All portfolio content works without JavaScript. */
+/* Small, optional interactions. Content stays usable without JavaScript. */
 (() => {
   'use strict';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const exploreBar = document.getElementById('explorer');
+  let motionPaused = false;
+  const motionOff = () => reducedMotion.matches || motionPaused;
+  const motionButton = document.getElementById('motion-toggle');
+  if (motionButton) {
+    const syncMotion = () => {
+      document.documentElement.classList.toggle('motion-paused', motionOff());
+      motionButton.hidden = reducedMotion.matches;
+      motionButton.setAttribute('aria-pressed', String(motionPaused));
+      motionButton.textContent = motionPaused ? 'Resume motion' : 'Pause motion';
+      motionButton.setAttribute('title', motionButton.textContent);
+    };
+    motionButton.addEventListener('click', () => { motionPaused = !motionPaused; syncMotion(); });
+    reducedMotion.addEventListener('change', syncMotion);
+    syncMotion();
+  }
+
+  const explorer = document.getElementById('explorer');
   const count = document.getElementById('explore-count');
+  const trailFill = document.getElementById('trail-fill');
+  const markers = new Map([...document.querySelectorAll('[data-marker]')].map(marker => [marker.dataset.marker, marker]));
   const visited = new Set();
-  const sections = [...document.querySelectorAll('[data-explore]')];
-  if ('IntersectionObserver' in window && exploreBar && count) {
-    exploreBar.hidden = false;
+  const completeCheckpoint = id => {
+    if (!markers.has(id) || visited.has(id)) return;
+    visited.add(id);
+    const marker = markers.get(id);
+    marker.classList.add('visited');
+    const link = marker.querySelector('a');
+    link.setAttribute('aria-label', `${link.textContent.trim()}, completed`);
+    const allDone = visited.size === markers.size;
+    if (count) count.textContent = allDone ? explorer.dataset.completion : `${visited.size} / ${markers.size} checkpoints`;
+    if (trailFill) trailFill.style.width = `${visited.size / markers.size * 100}%`;
+    if (allDone) {
+      explorer.classList.add('trail-complete');
+      const stamp = document.getElementById('contact-stamp');
+      if (stamp) stamp.classList.add('complete');
+      const note = document.getElementById('completion-note');
+      if (note) note.hidden = false;
+    }
+  };
+  if ('IntersectionObserver' in window && explorer) {
+    explorer.hidden = false;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        const id = entry.target.dataset.explore;
-        if (visited.has(id)) continue;
-        visited.add(id);
-        const marker = document.querySelector(`[data-marker="${id}"]`);
-        if (marker) {
-          marker.classList.add('visited');
-          marker.querySelector('a').setAttribute('aria-label', `${id.charAt(0).toUpperCase() + id.slice(1)}, explored`);
-        }
-        count.textContent = visited.size === sections.length ? 'All 4 explored. Hello again!' : `${visited.size} / ${sections.length} explored`;
+        completeCheckpoint(entry.target.dataset.explore);
         observer.unobserve(entry.target);
       }
     }, { rootMargin: '0px 0px -15% 0px', threshold: 0 });
-    sections.forEach(section => observer.observe(section));
+    document.querySelectorAll('[data-explore]').forEach(section => observer.observe(section));
+    const reveals = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (!motionOff()) entry.target.classList.add('reveal-once');
+        reveals.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.section-heading, .project, .about-top, .toolkit, .journey, .contact-section').forEach(element => reveals.observe(element));
   }
 
+  const board = document.getElementById('playground');
   const run = document.getElementById('run-demo');
   const code = document.getElementById('response-code');
   const state = document.getElementById('response-state');
   const status = document.getElementById('demo-status');
   const nodes = [...document.querySelectorAll('[data-node]')];
+  const lines = [...document.querySelectorAll('.flow-line')];
+  const pathButtons = [...document.querySelectorAll('[data-scenario]')];
   const pause = ms => new Promise(resolve => window.setTimeout(resolve, ms));
-  if (run && code && state && status) {
+  const pretty = text => { try { return JSON.stringify(JSON.parse(text), null, 2); } catch (_) { return text; } };
+  let lab;
+  try { lab = JSON.parse(board?.dataset.labConfig || 'null'); } catch (_) { lab = null; }
+  const paths = lab && Array.isArray(lab.scenarios) ? lab.scenarios : [];
+  const validPaths = paths.filter(path => Array.isArray(path.nodes) && path.nodes.length === nodes.length);
+  if (validPaths.length && run && code && state && status) {
+    let activePath = validPaths[0];
+    let running = false;
+    const resetPath = path => {
+      activePath = path;
+      board.classList.remove('lab-complete');
+      pathButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scenario === path.id)));
+      nodes.forEach((node, i) => {
+        node.classList.remove('active', 'done');
+        node.querySelector('span').textContent = path.nodes[i].label;
+        node.querySelector('small').textContent = path.nodes[i].note;
+        node.querySelector('use').setAttribute('href', `#i-${path.nodes[i].icon}`);
+      });
+      lines.forEach(line => line.classList.remove('transmitting'));
+      document.getElementById('response-file').textContent = path.filename;
+      code.textContent = pretty(path.initial);
+      state.textContent = 'ready';
+      run.querySelector('span').textContent = lab.run_label;
+    };
+    const controls = board.querySelector('.lab-paths');
+    if (controls) controls.hidden = false;
     run.hidden = false;
+    resetPath(activePath);
+    pathButtons.forEach(button => button.addEventListener('click', () => {
+      if (running) return;
+      const path = validPaths.find(candidate => candidate.id === button.dataset.scenario);
+      if (!path || path === activePath) return;
+      resetPath(path);
+      status.textContent = `${path.label} selected. Ready to run.`;
+    }));
     run.addEventListener('click', async () => {
+      if (running) return;
+      running = true;
+      resetPath(activePath);
       run.disabled = true;
       run.setAttribute('aria-busy', 'true');
-      nodes.forEach(node => node.classList.remove('active', 'done'));
-      status.textContent = 'Running a local request simulation.';
-      const steps = [
-        ['request', '{\n  "request": "GET /ideas",\n  "from": "client"\n}'],
-        ['processing', '{\n  "validation": "passed",\n  "next": "read data"\n}'],
-        ['reading', '{\n  "data": "one useful idea",\n  "next": "return response"\n}']
-      ];
-      for (let i = 0; i < steps.length; i++) {
-        if (i > 0) { nodes[i - 1].classList.remove('active'); nodes[i - 1].classList.add('done'); }
+      pathButtons.forEach(button => { button.disabled = true; });
+      status.textContent = `Running the ${activePath.label.toLowerCase()} simulation.`;
+      for (let i = 0; i < nodes.length; i++) {
+        if (i > 0) {
+          nodes[i - 1].classList.remove('active');
+          nodes[i - 1].classList.add('done');
+          lines[i - 1].classList.add('transmitting');
+        }
         nodes[i].classList.add('active');
-        state.textContent = steps[i][0];
-        code.textContent = steps[i][1];
-        await pause(reducedMotion.matches ? 0 : 550);
+        state.textContent = activePath.nodes[i].state;
+        code.textContent = pretty(activePath.nodes[i].payload);
+        await pause(motionOff() ? 0 : 650);
       }
       nodes.forEach(node => { node.classList.remove('active'); node.classList.add('done'); });
-      state.textContent = '200 OK · simulated';
-      code.textContent = '{\n  "idea": "something useful",\n  "status": "ready to build"\n}';
-      status.textContent = 'Request complete. The client sent a request, the API applied its rules, and data was returned. This was a local simulation.';
-      run.firstChild.textContent = 'Run again ';
+      lines.forEach(line => line.classList.remove('transmitting'));
+      code.textContent = pretty(activePath.result);
+      state.textContent = 'complete · simulated';
+      status.textContent = `${activePath.completion} This was a local simulation.`;
+      board.classList.add('lab-complete');
+      run.querySelector('span').textContent = lab.replay_label;
       run.disabled = false;
       run.removeAttribute('aria-busy');
+      pathButtons.forEach(button => { button.disabled = false; });
+      running = false;
+      completeCheckpoint('demo');
     });
   }
 
