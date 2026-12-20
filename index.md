@@ -2,7 +2,7 @@
 # This is the portfolio's content file. Keep the --- lines and YAML indentation.
 # Edit the text below, then commit to main. GitHub Pages publishes the update.
 layout: portfolio
-name: Purna Chandra Saren
+full_name: Purna Chandra Saren
 short_name: Purna
 role: Software Engineer
 location: Kolkata, India
