@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.full_name | escape }} — Software Engineer</title>
   <meta name="description" content="{{ page.intro | escape }} Backend engineering, full-stack applications and AI workflows.">
-  <meta name="theme-color" content="#f5f4ee">
+  <meta name="theme-color" content="#f3f4f4">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ page.full_name | escape }} — Software Engineer">
   <meta property="og:description" content="{{ page.intro | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
   <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23213e32'/%3E%3Cpath d='M21 47V17h14a10 10 0 0 1 0 20H21m0-7h13a3 3 0 0 0 0-6h-6v23' fill='none' stroke='%23f5f4ee' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d3e49'/%3E%3Cpath d='M21 47V17h14a10 10 0 0 1 0 20H21m0-7h13a3 3 0 0 0 0-6h-6v23' fill='none' stroke='%23f3f4f4' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision | default: 'slate-trail-1' }}">
+  <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.github.build_revision | default: 'slate-trail-1' }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,7 +30,7 @@
   </svg>
   <header class="site-header">
     <a class="wordmark" href="#intro" aria-label="{{ page.full_name | escape }}, back to top"><span class="monogram" aria-hidden="true">p.</span><span>{{ page.short_name | escape }}<span class="wordmark-suffix"> / engineer</span></span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+    <div class="header-controls"><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav></div>
   </header>
   <main id="main">
     <section class="hero section" id="intro" aria-labelledby="hero-title" data-explore="intro">
@@ -41,25 +41,26 @@
         <div class="hero-actions"><a class="button primary" href="#work">Explore my work <svg class="icon"><use href="#i-arrow"/></svg></a><a class="text-link" href="{{ page.github }}">GitHub <svg class="icon"><use href="#i-external"/></svg></a></div>
         <div class="current-work"><span class="tiny-label">Currently</span><span>{{ page.current_role | escape }} at <strong>{{ page.current_company | escape }}</strong></span></div>
       </div>
-      <div class="system-board" aria-labelledby="demo-title">
-        <div class="board-heading"><span class="tiny-label" id="demo-title">A request, under the hood</span><span class="board-version">01 / interactive</span></div>
-        <div class="board-map" aria-hidden="true">
-          <div class="flow-node" data-node="0"><svg class="icon"><use href="#i-window"/></svg><span>Client</span><small>Send a request</small></div>
-          <span class="flow-line"><span></span></span>
-          <div class="flow-node" data-node="1"><svg class="icon"><use href="#i-server"/></svg><span>API</span><small>Apply the rules</small></div>
-          <span class="flow-line"><span></span></span>
-          <div class="flow-node" data-node="2"><svg class="icon"><use href="#i-database"/></svg><span>Data</span><small>Read & return</small></div>
+      {% assign first_path = page.lab.scenarios | first %}
+      <div class="system-board" id="playground" tabindex="-1" aria-labelledby="demo-title" data-lab-config="{{ page.lab | jsonify | escape }}">
+        <div class="board-heading"><span class="tiny-label">Systems playground</span><span class="board-version"><span class="signal-dot" aria-hidden="true"></span> input / output</span></div>
+        <h2 class="lab-title" id="demo-title">{{ page.lab.title | escape }}</h2>
+        <p class="lab-description">{{ page.lab.description | escape }}</p>
+        <div class="lab-paths" role="group" aria-label="Choose a demonstration" hidden>{% for path in page.lab.scenarios %}<button type="button" data-scenario="{{ path.id | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ path.label | escape }}</button>{% endfor %}</div>
+        <div class="board-map" aria-hidden="true">{% for node in first_path.nodes %}
+          <div class="flow-node" data-node="{{ forloop.index0 }}"><svg class="icon"><use href="#i-{{ node.icon }}"/></svg><span>{{ node.label | escape }}</span><small>{{ node.note | escape }}</small></div>{% unless forloop.last %}<span class="flow-line"><span></span></span>{% endunless %}{% endfor %}
         </div>
-        <div class="response-window"><div class="response-label"><span>response.json</span><span class="response-state" id="response-state">ready</span></div><pre id="response-code">{
-  "idea": "something useful",
-  "next": "make it work"
-}</pre></div>
-        <div class="board-footer"><button class="demo-button" id="run-demo" type="button" hidden>Run request <svg class="icon"><use href="#i-arrow"/></svg></button><span class="tiny-note">A little local simulation.</span></div>
+        <div class="response-window"><div class="response-label"><span id="response-file">{{ first_path.filename | escape }}</span><span class="response-state" id="response-state">ready</span></div><pre id="response-code">{{ first_path.initial | escape }}</pre></div>
+        <div class="board-footer"><button class="demo-button" id="run-demo" type="button" hidden><span>{{ page.lab.run_label | escape }}</span><svg class="icon"><use href="#i-arrow"/></svg></button><span class="tiny-note">{{ page.lab.note | escape }}</span></div>
         <p class="sr-only" id="demo-status" aria-live="polite"></p>
-        <noscript><p class="tiny-note">Client → API → Data → response. Enable JavaScript to play the simulation.</p></noscript>
+        <noscript><p class="tiny-note">Client → API → Data → response. Enable JavaScript to try the playground.</p></noscript>
       </div>
     </section>
-    <aside class="explorer" id="explorer" aria-label="Portfolio exploration" hidden><span class="explorer-title"><span class="pixel-spark" aria-hidden="true">✳</span> Take a look around</span><ol><li data-marker="intro"><a href="#intro">01 Intro</a></li><li data-marker="work"><a href="#work">02 Work</a></li><li data-marker="about"><a href="#about">03 About</a></li><li data-marker="contact"><a href="#contact">04 Contact</a></li></ol><span class="explore-count" id="explore-count" aria-live="polite">0 / 4 explored</span></aside>
+    <aside class="explorer" id="explorer" aria-label="Portfolio exploration" data-completion="{{ page.exploration.completion | escape }}" hidden>
+      <div class="explorer-header"><span class="explorer-title"><span class="pixel-spark" aria-hidden="true">✳</span>{{ page.exploration.title | escape }}</span><span class="explore-count" id="explore-count" aria-live="polite">0 / 5 checkpoints</span></div>
+      <ol class="trail"><li data-marker="intro"><a href="#intro"><span class="trail-number" aria-hidden="true">01</span>Meet {{ page.short_name | escape }}</a></li><li data-marker="demo"><a href="#playground"><span class="trail-number" aria-hidden="true">02</span>Try the lab</a></li><li data-marker="work"><a href="#work"><span class="trail-number" aria-hidden="true">03</span>The builds</a></li><li data-marker="about"><a href="#about"><span class="trail-number" aria-hidden="true">04</span>The toolkit</a></li><li data-marker="contact"><a href="#contact"><span class="trail-number" aria-hidden="true">05</span>Say hello</a></li></ol>
+      <div class="trail-track" aria-hidden="true"><span id="trail-fill"></span></div>
+    </aside>
     <section class="section work-section" id="work" aria-labelledby="work-title" data-explore="work">
       <div class="section-heading"><div><p class="eyebrow">01 / Selected work</p><h2 id="work-title">A closer look at the code.</h2></div><p>{{ page.project_intro | escape }}</p></div>
       <div class="projects">{% for project in page.projects %}
@@ -85,7 +86,7 @@
       <div class="journey"><div class="journey-title"><h3>Experience</h3><span class="tiny-label">The path so far</span></div><div class="timeline">{% for item in page.experience %}<article class="timeline-item"><div class="timeline-date">{{ item.period | escape }}</div><div><h4>{{ item.role | escape }}</h4><p class="company">{{ item.company | escape }}</p><p>{{ item.description | escape }}</p></div></article>{% endfor %}</div></div>
       <details class="education"><summary><span>Education</span><span class="tiny-label">M.Tech + B.Tech <span aria-hidden="true">+</span></span></summary><div class="education-grid">{% for item in page.education %}<article><p class="tiny-label">{{ item.period | escape }}</p><h4>{{ item.degree | escape }}</h4><p>{{ item.institution | escape }}</p><p class="muted">{{ item.detail | escape }}</p></article>{% endfor %}</div></details>
     </section>
-    <section class="contact-section section" id="contact" aria-labelledby="contact-title" data-explore="contact"><div><p class="eyebrow">03 / Next conversation</p><h2 id="contact-title">{{ page.contact_title | escape }}</h2><p>{{ page.contact_text | escape }}</p><div class="contact-actions"><a class="email-link" href="mailto:{{ page.email }}">{{ page.email | escape }} <svg class="icon"><use href="#i-external"/></svg></a><button id="copy-email" class="copy-button" type="button" data-email="{{ page.email }}" hidden>Copy email</button></div><p class="sr-only" id="copy-status" aria-live="polite"></p></div><div class="contact-stamp" aria-hidden="true"><span>Ideas in.</span><svg class="icon"><use href="#i-code"/></svg><span>Working software out.</span></div></section>
+    <section class="contact-section section" id="contact" aria-labelledby="contact-title" data-explore="contact"><div><p class="eyebrow">03 / Next conversation</p><h2 id="contact-title">{{ page.contact_title | escape }}</h2><p>{{ page.contact_text | escape }}</p><div class="contact-actions"><a class="email-link" href="mailto:{{ page.email }}">{{ page.email | escape }} <svg class="icon"><use href="#i-external"/></svg></a><button id="copy-email" class="copy-button" type="button" data-email="{{ page.email }}" hidden>Copy email</button></div><p class="sr-only" id="copy-status" aria-live="polite"></p><p class="completion-note" id="completion-note" hidden><svg class="icon"><use href="#i-check"/></svg>{{ page.exploration.completion | escape }}</p></div><div class="contact-stamp" id="contact-stamp" aria-hidden="true"><span>Ideas in.</span><svg class="icon"><use href="#i-code"/></svg><span>Working software out.</span></div></section>
   </main>
   <footer class="site-footer"><p>{{ page.full_name | escape }}<span class="muted"> · {{ page.location | escape }}</span></p><div><a href="{{ page.github }}">GitHub ↗</a><a href="{{ page.linkedin }}">LinkedIn ↗</a><a href="#intro">Back to top ↑</a></div></footer>
 </body>
