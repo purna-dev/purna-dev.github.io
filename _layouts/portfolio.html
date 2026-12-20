@@ -4,90 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.full_name | escape }} — Software Engineer</title>
-  <meta name="description" content="{{ page.intro | escape }} Backend engineering, full-stack applications and AI workflows.">
-  <meta name="theme-color" content="#f3f4f4">
+  <meta name="description" content="{{ page.intro | escape }}">
+  <meta name="theme-color" content="#f7f8fa">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ page.full_name | escape }} — Software Engineer">
   <meta property="og:description" content="{{ page.intro | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
   <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d3e49'/%3E%3Cpath d='M21 47V17h14a10 10 0 0 1 0 20H21m0-7h13a3 3 0 0 0 0-6h-6v23' fill='none' stroke='%23f3f4f4' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision | default: 'slate-trail-1' }}">
-  <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.github.build_revision | default: 'slate-trail-1' }}" defer></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23243846'/%3E%3Cpath d='M23 47V17h12a10 10 0 0 1 0 20H23' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision | default: 'editorial-1' }}">
+  <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.github.build_revision | default: 'editorial-1' }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
     <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M15 6.5h3M15 17.5h3"/></symbol>
     <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01m-1 6-3 2 3 2m6-4 3 2-3 2"/></symbol>
     <symbol id="i-workflow" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
     <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m12-10v2a5 5 0 0 1-5 5H6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   </svg>
-  <header class="site-header">
-    <a class="wordmark" href="#intro" aria-label="{{ page.full_name | escape }}, back to top"><span class="monogram" aria-hidden="true">p.</span><span>{{ page.short_name | escape }}<span class="wordmark-suffix"> / engineer</span></span></a>
-    <div class="header-controls"><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav></div>
-  </header>
-  <main id="main">
-    <section class="hero section" id="intro" aria-labelledby="hero-title" data-explore="intro">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ page.role | escape }} <span class="muted">/ {{ page.location | escape }}</span></p>
-        <h1 id="hero-title">{{ page.headline | escape }}<br><em>{{ page.headline_accent | escape }}</em></h1>
-        <p class="hero-intro">{{ page.intro | escape }}</p>
-        <div class="hero-actions"><a class="button primary" href="#work">Explore my work <svg class="icon"><use href="#i-arrow"/></svg></a><a class="text-link" href="{{ page.github }}">GitHub <svg class="icon"><use href="#i-external"/></svg></a></div>
-        <div class="current-work"><span class="tiny-label">Currently</span><span>{{ page.current_role | escape }} at <strong>{{ page.current_company | escape }}</strong></span></div>
-      </div>
-      {% assign first_path = page.lab.scenarios | first %}
-      <div class="system-board" id="playground" tabindex="-1" aria-labelledby="demo-title" data-lab-config="{{ page.lab | jsonify | escape }}">
-        <div class="board-heading"><span class="tiny-label">Systems playground</span><span class="board-version"><span class="signal-dot" aria-hidden="true"></span> input / output</span></div>
-        <h2 class="lab-title" id="demo-title">{{ page.lab.title | escape }}</h2>
-        <p class="lab-description">{{ page.lab.description | escape }}</p>
-        <div class="lab-paths" role="group" aria-label="Choose a demonstration" hidden>{% for path in page.lab.scenarios %}<button type="button" data-scenario="{{ path.id | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ path.label | escape }}</button>{% endfor %}</div>
-        <div class="board-map" aria-hidden="true">{% for node in first_path.nodes %}
-          <div class="flow-node" data-node="{{ forloop.index0 }}"><svg class="icon"><use href="#i-{{ node.icon }}"/></svg><span>{{ node.label | escape }}</span><small>{{ node.note | escape }}</small></div>{% unless forloop.last %}<span class="flow-line"><span></span></span>{% endunless %}{% endfor %}
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#intro" aria-label="{{ page.full_name | escape }}, back to top"><span class="monogram" aria-hidden="true">ps.</span>{{ page.short_name | escape }}</a>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero" id="intro" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="overline">{{ page.role | escape }} <span aria-hidden="true">/</span> {{ page.location | escape }}</p>
+          <h1 id="hero-title">{{ page.full_name | escape }}</h1>
+          <p class="hero-focus">{{ page.headline | escape }}</p>
+          <p class="hero-intro">{{ page.intro | escape }}</p>
+          <div class="hero-links"><a class="button" href="#work">View selected work</a><a class="quiet-link" href="{{ page.github | escape }}">GitHub</a></div>
         </div>
-        <div class="response-window"><div class="response-label"><span id="response-file">{{ first_path.filename | escape }}</span><span class="response-state" id="response-state">ready</span></div><pre id="response-code">{{ first_path.initial | escape }}</pre></div>
-        <div class="board-footer"><button class="demo-button" id="run-demo" type="button" hidden><span>{{ page.lab.run_label | escape }}</span><svg class="icon"><use href="#i-arrow"/></svg></button><span class="tiny-note">{{ page.lab.note | escape }}</span></div>
-        <p class="sr-only" id="demo-status" aria-live="polite"></p>
-        <noscript><p class="tiny-note">Client → API → Data → response. Enable JavaScript to try the playground.</p></noscript>
-      </div>
-    </section>
-    <aside class="explorer" id="explorer" aria-label="Portfolio exploration" data-completion="{{ page.exploration.completion | escape }}" hidden>
-      <div class="explorer-header"><span class="explorer-title"><span class="pixel-spark" aria-hidden="true">✳</span>{{ page.exploration.title | escape }}</span><span class="explore-count" id="explore-count" aria-live="polite">0 / 5 checkpoints</span></div>
-      <ol class="trail"><li data-marker="intro"><a href="#intro"><span class="trail-number" aria-hidden="true">01</span>Meet {{ page.short_name | escape }}</a></li><li data-marker="demo"><a href="#playground"><span class="trail-number" aria-hidden="true">02</span>Try the lab</a></li><li data-marker="work"><a href="#work"><span class="trail-number" aria-hidden="true">03</span>The builds</a></li><li data-marker="about"><a href="#about"><span class="trail-number" aria-hidden="true">04</span>The toolkit</a></li><li data-marker="contact"><a href="#contact"><span class="trail-number" aria-hidden="true">05</span>Say hello</a></li></ol>
-      <div class="trail-track" aria-hidden="true"><span id="trail-fill"></span></div>
-    </aside>
-    <section class="section work-section" id="work" aria-labelledby="work-title" data-explore="work">
-      <div class="section-heading"><div><p class="eyebrow">01 / Selected work</p><h2 id="work-title">A closer look at the code.</h2></div><p>{{ page.project_intro | escape }}</p></div>
-      <div class="projects">{% for project in page.projects %}
-        <article class="project">
-          <div class="project-art {{ project.visual }}" aria-hidden="true">
-            <div class="art-topline"><span>{{ project.type | escape }}</span><span>Build {{ project.number }}</span></div>
-            {% if project.visual == 'api' %}
-            <div class="api-illustration"><div class="api-query"><span>GET</span> /jobs?skills=python</div><div class="code-lines"><span><i>{</i></span><span>  <b>"title"</b>: "Backend Engineer",</span><span>  <b>"skills"</b>: ["Python", "SQL"]</span><span><i>}</i></span></div><span class="art-caption">query → filter → response</span></div>
-            {% else %}
-            <div class="market-illustration"><div class="market-label"><span>Paper portfolio</span><span>USD ⇄ INR</span></div><svg class="chart" viewBox="0 0 440 105" fill="none"><path class="chart-grid" d="M0 25h440M0 55h440M0 85h440"/><path class="chart-line" d="M0 85 28 80 47 89 72 65 96 70 118 51 144 60 164 42 186 49 207 29 230 39 249 31 270 49 296 30 315 34 336 15 358 21 382 10 406 18 440 3"/></svg><span class="art-caption">watchlist · state · virtual trades</span></div>
-            {% endif %}
-          </div>
-          <div class="project-body"><div class="project-title"><h3><a href="{{ project.url }}">{{ project.title | escape }}</a></h3><a class="project-source" href="{{ project.url }}" aria-label="View {{ project.title | escape }} source on GitHub"><svg class="icon"><use href="#i-external"/></svg></a></div><p>{{ project.description | escape }}</p><ul class="tags" aria-label="Technologies">{% for tool in project.stack %}<li>{{ tool | escape }}</li>{% endfor %}</ul><div class="project-detail"><p>{{ project.detail | escape }}</p><a class="text-link" href="{{ project.code_url }}">{{ project.code_label | escape }} <svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
-        </article>{% endfor %}
-      </div>
-      <p class="project-footnote">Illustrations above are schematic previews. Project scope and implementation are documented in the linked repositories.</p>
-    </section>
-    <section class="section about-section" id="about" aria-labelledby="about-title" data-explore="about">
-      <div class="about-top"><div><p class="eyebrow">02 / Behind the work</p><h2 id="about-title">{{ page.full_name | escape }}.<br><span class="serif">Always building context.</span></h2></div><div class="about-copy">{{ content }}</div></div>
-      <div class="toolkit-header"><h3>The toolkit</h3><p>{{ page.stack_intro | escape }}</p></div>
-      <div class="toolkit">{% for group in page.stack %}<article class="tool-group"><svg class="icon tool-icon"><use href="#i-{{ group.icon }}"/></svg><h4>{{ group.name | escape }}</h4><ul class="tool-list">{% for tool in group.tools %}<li>{{ tool | escape }}</li>{% endfor %}</ul><p>{{ group.note | escape }}</p></article>{% endfor %}</div>
-      <div class="focus-note"><svg class="icon"><use href="#i-workflow"/></svg><div><h3>{{ page.focus_title | escape }}</h3><p>{{ page.focus_description | escape }}</p></div><span class="tiny-label">Current focus</span></div>
-      <div class="journey"><div class="journey-title"><h3>Experience</h3><span class="tiny-label">The path so far</span></div><div class="timeline">{% for item in page.experience %}<article class="timeline-item"><div class="timeline-date">{{ item.period | escape }}</div><div><h4>{{ item.role | escape }}</h4><p class="company">{{ item.company | escape }}</p><p>{{ item.description | escape }}</p></div></article>{% endfor %}</div></div>
-      <details class="education"><summary><span>Education</span><span class="tiny-label">M.Tech + B.Tech <span aria-hidden="true">+</span></span></summary><div class="education-grid">{% for item in page.education %}<article><p class="tiny-label">{{ item.period | escape }}</p><h4>{{ item.degree | escape }}</h4><p>{{ item.institution | escape }}</p><p class="muted">{{ item.detail | escape }}</p></article>{% endfor %}</div></details>
-    </section>
-    <section class="contact-section section" id="contact" aria-labelledby="contact-title" data-explore="contact"><div><p class="eyebrow">03 / Next conversation</p><h2 id="contact-title">{{ page.contact_title | escape }}</h2><p>{{ page.contact_text | escape }}</p><div class="contact-actions"><a class="email-link" href="mailto:{{ page.email }}">{{ page.email | escape }} <svg class="icon"><use href="#i-external"/></svg></a><button id="copy-email" class="copy-button" type="button" data-email="{{ page.email }}" hidden>Copy email</button></div><p class="sr-only" id="copy-status" aria-live="polite"></p><p class="completion-note" id="completion-note" hidden><svg class="icon"><use href="#i-check"/></svg>{{ page.exploration.completion | escape }}</p></div><div class="contact-stamp" id="contact-stamp" aria-hidden="true"><span>Ideas in.</span><svg class="icon"><use href="#i-code"/></svg><span>Working software out.</span></div></section>
-  </main>
-  <footer class="site-footer"><p>{{ page.full_name | escape }}<span class="muted"> · {{ page.location | escape }}</span></p><div><a href="{{ page.github }}">GitHub ↗</a><a href="{{ page.linkedin }}">LinkedIn ↗</a><a href="#intro">Back to top ↑</a></div></footer>
+        <aside class="now-note" aria-label="Current role">
+          <p class="overline"><span class="status-dot" aria-hidden="true"></span>Currently</p>
+          <h2>{{ page.current_company | escape }}</h2>
+          <p class="now-role">{{ page.current_role | escape }}</p>
+          <p>{{ page.current_note | escape }}</p>
+          <div class="note-footer"><span>{{ page.current_period | escape }}</span><a href="#experience">Experience</a></div>
+        </aside>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="section-heading"><h2 id="work-title">Selected work</h2><p>{{ page.project_intro | escape }}</p></div>
+        <div class="project-list">
+          {% for project in page.projects %}
+          <article class="project-row">
+            <div class="project-heading"><p class="overline">{{ project.type | escape }}</p><h3><a href="{{ project.url | escape }}">{{ project.title | escape }}</a></h3><ul class="technologies" aria-label="Technologies used">{% for tool in project.stack %}<li>{{ tool | escape }}</li>{% endfor %}</ul></div>
+            <div class="project-description"><p>{{ project.description | escape }}</p><p class="implementation">{{ project.detail | escape }}</p><a class="inline-link" href="{{ project.code_url | escape }}">{{ project.code_label | escape }}</a></div>
+          </article>
+          {% if forloop.first %}
+          <details class="engineering-note" id="playground">
+            <summary><span><span class="overline">{{ page.filter_demo.title | escape }}</span><span class="note-question">{{ page.filter_demo.question | escape }}</span></span><svg class="icon disclosure" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="note-content">
+              <p>{{ page.filter_demo.description | escape }}</p>
+              {% assign initial_skill = page.filter_demo.skills | first %}
+              <div class="filter-demo" id="filter-demo">
+                <div class="filter-toolbar" id="filter-controls" role="group" aria-label="Filter example listings by skill" hidden>{% for skill in page.filter_demo.skills %}<button class="filter-chip" type="button" data-skill="{{ skill | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="chip-check" aria-hidden="true">✓</span>{{ skill | escape }}</button>{% endfor %}<button type="button" class="filter-reset" id="filter-reset">Reset</button></div>
+                <div class="query-line"><span class="overline">MongoDB filter</span><code id="filter-query">{ skills: { $in: ["{{ initial_skill | escape }}"] } }</code></div>
+                <p id="filter-status" class="filter-status" role="status" aria-live="polite">Listings matching {{ initial_skill | escape }}.</p>
+                <ul class="sample-list">{% for sample in page.filter_demo.samples %}<li data-sample-skills="{{ sample.skills | jsonify | escape }}" {% unless sample.skills contains initial_skill %}hidden{% endunless %}><span>{{ sample.title | escape }}</span><small>{{ sample.skills | join: ' · ' | escape }}</small></li>{% endfor %}</ul>
+                <p id="filter-empty" class="empty-state" hidden>Choose at least one skill to see matching listings.</p>
+                <noscript><p class="demo-caption">{{ initial_skill | escape }} is selected in this static example. Enable JavaScript to try another filter.</p></noscript>
+              </div>
+              <div class="note-end"><p class="demo-caption">{{ page.filter_demo.note | escape }}</p><a class="inline-link" href="{{ page.filter_demo.source | escape }}">Read the implementation</a></div>
+            </div>
+          </details>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% if page.contribution %}
+        <article class="contribution"><div class="contribution-label"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg><span class="overline">Open source</span></div><div><p class="contribution-project">{{ page.contribution.project | escape }}</p><h3><a href="{{ page.contribution.url | escape }}">{{ page.contribution.title | escape }}</a></h3><p>{{ page.contribution.description | escape }}</p><p class="contribution-detail">{{ page.contribution.detail | escape }}</p><a class="inline-link" href="{{ page.contribution.url | escape }}">{{ page.contribution.status | escape }}</a></div></article>
+        {% endif %}
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading"><h2 id="experience-title">Experience</h2><p>Teams and roles I've worked in.</p></div>
+        <div class="experience-list">{% for item in page.experience %}<article class="experience-row"><p class="period">{{ item.period | escape }}</p><div><h3>{{ item.company | escape }}</h3><p class="experience-role">{{ item.role | escape }}</p><p>{{ item.description | escape }}</p></div></article>{% endfor %}</div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-heading"><h2 id="about-title">About me</h2><p>A little context behind the code.</p></div>
+        <div class="about-grid"><div class="about-copy">{{ content }}<aside class="learning-note"><p class="overline">{{ page.focus_title | escape }}</p><p>{{ page.focus_description | escape }}</p></aside></div><div class="toolkit"><h3>Technologies I've worked with</h3><p class="toolkit-intro">{{ page.stack_intro | escape }}</p>{% for group in page.stack %}<div class="tool-group"><svg class="icon" aria-hidden="true"><use href="#i-{{ group.icon | escape }}"/></svg><div><h4>{{ group.name | escape }}</h4><p>{{ group.tools | join: ' · ' | escape }}</p></div></div>{% endfor %}</div></div>
+        <details class="education"><summary><span>Education</span><svg class="icon disclosure" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="education-grid">{% for item in page.education %}<article><p class="period">{{ item.period | escape }}</p><h3>{{ item.degree | escape }}</h3><p>{{ item.institution | escape }}</p><p class="education-detail">{{ item.detail | escape }}</p></article>{% endfor %}</div></details>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title"><div><p class="overline">Get in touch</p><h2 id="contact-title">{{ page.contact_title | escape }}</h2><p>{{ page.contact_text | escape }}</p></div><div class="contact-links"><a class="email-link" href="mailto:{{ page.email | escape }}">{{ page.email | escape }}</a><div class="social-links"><a href="{{ page.github | escape }}">GitHub</a><a href="{{ page.linkedin | escape }}">LinkedIn</a><button id="copy-email" type="button" data-email="{{ page.email | escape }}" hidden>Copy email</button></div><p class="sr-only" id="copy-status" role="status"></p></div></section>
+    </main>
+    <footer class="site-footer"><p>{{ page.full_name | escape }} <span aria-hidden="true">·</span> {{ page.location | escape }}</p><a href="#intro">Back to top</a></footer>
+  </div>
 </body>
 </html>
