@@ -14,6 +14,60 @@ current_role: Software Engineer · SDE-1
 email: impurna19@gmail.com
 github: https://github.com/purna-dev
 linkedin: https://www.linkedin.com/in/purna-chandra-saren-0376b0392/
+exploration:
+  title: "A small trail through my work"
+  completion: "Trail complete. Thanks for exploring."
+lab:
+  title: "Follow the request."
+  description: "Choose a path and see what happens between input and output."
+  note: "Illustrative demo · runs locally"
+  run_label: "Send it through"
+  replay_label: "Run again"
+  scenarios:
+    - id: api
+      label: API request
+      filename: response.json
+      initial: '{"request": "GET /ideas", "status": "ready"}'
+      result: '{"status": 200, "idea": "something useful", "next": "build it"}'
+      completion: "The client sent a request, the API validated it, and data was returned."
+      nodes:
+        - label: Client
+          note: Send a request
+          icon: window
+          state: Request received
+          payload: '{"method": "GET", "path": "/ideas"}'
+        - label: API
+          note: Apply the rules
+          icon: server
+          state: Validating input
+          payload: '{"validation": "passed", "next": "read data"}'
+        - label: Data
+          note: Read & return
+          icon: database
+          state: Returning data
+          payload: '{"found": "one useful idea", "next": "respond"}'
+    - id: ai
+      label: AI workflow
+      filename: workflow.json
+      initial: '{"input": "an idea to explore", "status": "ready"}'
+      result: '{"context": "prepared", "route": "completed", "output": "ready to review"}'
+      completion: "Input was prepared, the graph routed the task, and an output was returned for review."
+      nodes:
+        - label: Input
+          note: Give context
+          icon: window
+          state: Preparing context
+          payload: '{"input": "an idea to explore", "context": "prepared"}'
+        - label: Graph
+          note: Route the task
+          icon: workflow
+          state: Following the graph
+          payload: '{"step": "process", "next": "review"}'
+        - label: Output
+          note: Review the result
+          icon: code
+          state: Returning output
+          payload: '{"output": "a draft result", "review": "required"}'
 project_intro: "A few things I've built, with the implementation open to explore."
 projects:
   - title: Job Listings API
