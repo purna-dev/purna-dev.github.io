@@ -11,11 +11,10 @@ headline_accent: "below the surface."
 intro: "I'm Purna. I build the APIs, data flows and interfaces that turn an idea into working software."
 current_company: Finarb
 current_role: Software Engineer · SDE-1
-focus: "Backend · Full-stack · AI workflows"
 email: impurna19@gmail.com
 github: https://github.com/purna-dev
 linkedin: https://www.linkedin.com/in/purna-chandra-saren-0376b0392/
-project_intro: "Two projects, with the implementation open to explore."
+project_intro: "A few things I've built, with the implementation open to explore."
 projects:
   - title: Job Listings API
     type: Backend project
