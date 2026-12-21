@@ -23,8 +23,61 @@
     .hero-links .button { gap: 10px; }
     .social-links .icon, .hero-links .icon { width: 18px; height: 18px; }
     .hero-links .quiet-link:hover .icon { transform: none; }
-    .river { display: block; grid-column: 1 / -1; width: 100%; max-width: 300px; margin: 18px auto 0; color: var(--primary); }
-    .river + .note-footer { margin-top: 12px; }
+    .hero { display: block; padding: clamp(48px, 6vw, 80px) 0 48px; }
+    .hero-copy.with-river {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+      column-gap: clamp(24px, 4vw, 60px);
+    }
+    .hero-text { grid-column: 1; }
+    .riverfront { position: relative; grid-column: 2; grid-row: 1 / 3; align-self: center; }
+    .river { display: block; width: 100%; color: var(--primary); }
+    .motion-switch {
+      position: absolute; bottom: -8px; right: 0; display: grid; place-items: center;
+      color: var(--on-surface-variant); width: 44px; height: 44px;
+      padding: 0; border: none; background: transparent; border-radius: 50%;
+    }
+    .motion-switch .icon { width: 26px; height: 26px; padding: 5px; border-radius: 50%; stroke-width: 2; background: var(--surface-container); }
+    .motion-switch:hover .icon { background: var(--primary-container); }
+    .motion-switch .play, .motion-paused .motion-switch .pause { display: none; }
+    .motion-paused .motion-switch .play { display: block; }
+    .hero .now-note {
+      margin-top: clamp(40px, 5vw, 64px); padding: 26px 32px;
+      display: grid; grid-template-columns: 1fr 1.45fr .95fr auto;
+      gap: 28px; align-items: center;
+    }
+    .now-company .overline { margin: 0 0 8px; }
+    .now-company .now-role { margin: 0; }
+    .now-note .now-summary { max-width: 42ch; font-size: .9375rem; }
+    .service-sketch { width: 100%; max-width: 218px; color: var(--primary); justify-self: center; }
+    .hero .now-note .note-footer {
+      display: block; margin: 0; padding: 0 0 0 28px; border: none;
+      border-left: 1px solid var(--outline); font-size: .875rem;
+    }
+    .note-footer a { display: flex; font-weight: 500; color: var(--primary); }
+    @media (min-width: 761px) and (max-width: 1000px) {
+      .hero-copy.with-river { grid-template-columns: 1.18fr 1fr; column-gap: 20px; }
+      .hero .now-note { gap: 16px; padding: 24px 20px; grid-template-columns: 1fr 1.26fr .9fr auto; }
+      .hero .now-note .note-footer { padding-left: 16px; font-size: .8125rem; }
+    }
+    @media (max-width: 760px) {
+      .hero { padding: 36px 0 40px; }
+      .hero-copy.with-river { display: block; }
+      .hero-copy .overline { margin-bottom: 16px; }
+      .hero-focus { margin-top: 16px; max-width: 40ch; }
+      .riverfront { max-width: 440px; margin: 12px auto 0; }
+      .hero-intro { margin-top: 16px; }
+      .hero-links { margin-top: 20px; }
+      .hero .now-note { margin-top: 36px; padding: 22px 24px 10px; grid-template-columns: 1fr auto; gap: 14px 20px; }
+      .hero .now-note > p.now-summary { grid-column: 1; grid-row: auto; }
+      .service-sketch { grid-column: 2; grid-row: 1 / 3; width: clamp(130px, 30vw, 194px); }
+      .hero .now-note .note-footer { display: flex; grid-column: 1 / -1; padding: 6px 0 0; border: none; border-top: 1px solid var(--outline); }
+    }
+    @media (max-width: 540px) {
+      .hero .now-note { grid-template-columns: 1fr; }
+      .service-sketch { grid-area: auto; width: 188px; }
+      .hero .now-note .note-footer { font-size: .8125rem; }
+    }
     @media (max-width: 440px) {
       .hero-copy .overline { gap: 6px 12px; letter-spacing: .035em; }
       .hero-links, .social-links { column-gap: 18px; row-gap: 4px; }
@@ -34,6 +87,49 @@
       .hero-links .button { padding-inline: 12px; gap: 6px; }
       .social-links { column-gap: 12px; }
     }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .riverfront .crossing { animation: crossing 32s linear -14s infinite; }
+      .riverfront .ferry { animation: bob 3.8s ease-in-out infinite alternate; }
+      .riverfront .flock { animation: flight 36s linear -13s infinite; }
+      .riverfront .wings { animation: glide 2.8s ease-in-out infinite; }
+      .riverfront .trailing { animation-delay: -1.6s; animation-duration: 3.4s; }
+      .riverfront .ripples { animation: shimmer 5.5s ease-in-out infinite alternate; }
+      @supports (animation-timeline: view()) {
+        .riverfront { view-timeline-name: --river; }
+        .sun {
+          animation: sunset linear both;
+          animation-timeline: --river;
+          animation-range: cover 45% cover 100%;
+        }
+        @keyframes sunset { to { transform: translateY(12px); } }
+      }
+      .riverfront:not(.in-view) .river *, .motion-paused .riverfront .river * { animation-play-state: paused; }
+      .arrive { animation: rise-in .52s var(--ease); }
+      .motion-paused .arrive, .arrive:focus-within { animation: none; }
+      @keyframes crossing {
+        0% { transform: translateX(-23px); opacity: 0; }
+        11%, 89% { opacity: 1; }
+        100% { transform: translateX(263px); opacity: 0; }
+      }
+      @keyframes bob { from { transform: translateY(-.55px); } to { transform: translateY(.65px); } }
+      @keyframes flight {
+        0% { transform: translate(-15px, 9px); opacity: 0; }
+        12% { opacity: 1; }
+        45% { transform: translate(97px, -3px); }
+        75% { transform: translate(174px, 6px); }
+        88% { opacity: 1; }
+        100% { transform: translate(240px, -9px); opacity: 0; }
+      }
+      @keyframes glide {
+        0%, 48%, 100% { transform: scaleY(1); }
+        61%, 86% { transform: scaleY(-.45); }
+        73% { transform: scaleY(1.3); }
+      }
+      @keyframes shimmer { to { transform: translateX(4px); opacity: .52; } }
+      @keyframes rise-in { from { opacity: .32; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    }
+    @media print, (prefers-reduced-motion: reduce) { .motion-switch { display: none; } }
+    @media print { .hero .now-note { break-inside: avoid; } }
   </style>
   <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.github.build_revision | default: 'editorial-1' }}" defer></script>
 </head>
@@ -59,37 +155,75 @@
     </header>
     <main id="main">
       <section class="hero" id="intro" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="overline">{{ page.role | escape }} <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ page.location | escape }}</span></p>
-          <h1 id="hero-title">{{ page.full_name | escape }}</h1>
-          <p class="hero-focus">{{ page.headline | escape }}</p>
-          <p class="hero-intro">{{ page.intro | escape }}</p>
-          <div class="hero-links">
-            <a class="button" href="#work"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>View selected work</a>
-            <a class="quiet-link" href="{{ page.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        <div class="hero-copy{% if page.location contains 'Kolkata' %} with-river{% endif %}">
+          <div class="hero-heading">
+            <p class="overline">{{ page.role | escape }} <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ page.location | escape }}</span></p>
+            <h1 id="hero-title">{{ page.full_name | escape }}</h1>
+            <p class="hero-focus">{{ page.headline | escape }}</p>
+          </div>
+          {% if page.location contains 'Kolkata' %}
+          <div class="riverfront">
+            <!-- Howrah Bridge and a ferry on the Hooghly. -->
+            <svg class="river" viewBox="-4 -22 248 124" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle class="sun" cx="157" cy="15" r="22" fill="#e9b17b" stroke="none"/>
+              <path d="M12 10h18m-12-3h6m89 11h32m-22 4h8m38-16h25m4 0h6m-20 4h6" stroke="#c9d5db" stroke-width=".8"/>
+              <g class="flock" transform="translate(76 0)" stroke-width="1.1">
+                <path class="wings" d="M-5-1Q-2-2 0 1Q1-2 5-3"/>
+                <g transform="translate(14 6) scale(.78)"><path class="wings trailing" d="M-5-1Q-2-2 0 1Q1-2 5-3"/></g>
+                <g transform="translate(-13 8) scale(.55)"><path class="wings" d="M-5-1Q-2-2 0 1Q1-2 5-3"/></g>
+              </g>
+              <path fill="#e2e9ec" stroke="none" d="M1 65V47h7V35h5v-3h3v3h5v12h4V31h4V20h4v11h4v17h9v17ZM193 65V44h6v-8h5v5h6V30h3v-4h3v4h4v15h6V35h7v12h5v18Z"/>
+              <path d="M1 52h238M5 55h230M48 51l3-31h5l3 31m122 0 3-31h5l3 31M52 56v9m4-9v9m128-9v9m4-9v9" stroke-width="1.45"/>
+              <g id="west-truss">
+                <path d="m5 50 46-30m5 0 19 9 19 6 14 2h12M6 50l46-13 28 7h40" stroke-width="1.4"/>
+                <path d="m14 44 9 1-1-6 10 3-1-9 10 6-1-12 9 10m9-15 8 18 9-11 6 15 13-9 4 9 10-7 7 7M15 48v4m9-7v7m9-10v10m9-12v12m24-11v11m15-8v8m17-8v8m17-8v8" opacity=".8"/>
+              </g>
+              <use href="#west-truss" transform="translate(240 0) scale(-1 1)"/>
+              <path d="M1 65h238M18 70h12m5 0h23m-6 5h19m7-5h14m57 0h12m7 0h57m-48 5h23m7 0h11M32 83h22m122 0h29M63 88h22m46 4h9" stroke-width=".8" opacity=".36"/>
+              <g class="ripples" stroke-width=".9">
+                <path d="M45 72h6m2 0h9m-18 6h13m-10 2h5m124-8h19m-15 6h8m-5 2h12M12 76h12m84-5h10m-44 9h16m-52 7h9m72 5h7m60-3h14" opacity=".46"/>
+                <path d="M140 69h31m-28 4h9m5 0h9m-18 4h12m-19 4h20m-11 4h6m-2 5h6" stroke="#d88d50" opacity=".76"/>
+              </g>
+              <g class="crossing" transform="translate(103 0)">
+                <path d="M-31 83h12m-5 3h11m5 1h14m4-2h5" stroke-width=".9" opacity=".52"/>
+                <g class="ferry" stroke-width="1.2" fill="var(--surface)">
+                  <path d="M-10 77v-6H8l4 6m-16-6v6m6-6v6M-13 71H8M-5 71v-3"/>
+                  <path d="M-15 77h31l-5 5h-21Z" fill="currentColor"/>
+                  <path d="M-10 79h19" stroke="#f2c89e" stroke-width=".8"/>
+                </g>
+              </g>
+            </svg>
+            <button class="motion-switch" type="button" aria-label="Pause motion" title="Pause motion" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="M7 4l12 8-12 8Z"/></svg>
+            </button>
+          </div>
+          {% endif %}
+          <div class="hero-text">
+            <p class="hero-intro">{{ page.intro | escape }}</p>
+            <div class="hero-links">
+              <a class="button" href="#work"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>View selected work</a>
+              <a class="quiet-link" href="{{ page.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+            </div>
           </div>
         </div>
         <aside class="now-note" aria-label="Current role">
-          <p class="overline"><span class="status-dot" aria-hidden="true"></span>Currently</p>
-          <h2>{{ page.current_company | escape }}</h2>
-          <p class="now-role">{{ page.current_role | escape }}</p>
-          <p>{{ page.current_note | escape }}</p>
-          {% if page.location contains 'Kolkata' %}
-          <!-- Howrah Bridge and a ferry on the Hooghly. -->
-          <svg class="river" viewBox="0 0 240 82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="159" cy="25" r="18" fill="#e5ad78" stroke="none"/>
-            <path d="M87 12q3-1 6 2 2-4 5-4m7 8q2-1 4 1 1-3 4-3" stroke-width="1.25"/>
-            <path d="M1 52h238M5 55h230M48 51l3-31h5l3 31m122 0 3-31h5l3 31M52 56v9m4-9v9m128-9v9m4-9v9" stroke-width="1.7"/>
-            <g id="west-truss" stroke-width="1.3">
-              <path d="m5 50 46-30m5 0 19 9 19 6 14 2h12M6 50l46-13 28 7h40" stroke-width="1.7"/>
-              <path d="m14 44 9 1-1-6 10 3-1-9 10 6-1-12 9 10m9-15 8 18 9-11 6 15 13-9 4 9 10-7 7 7M15 48v4m9-7v7m9-10v10m9-12v12m24-11v11m15-8v8m17-8v8m17-8v8" opacity=".76"/>
+          <div class="now-company">
+            <p class="overline"><span class="status-dot" aria-hidden="true"></span>Currently</p>
+            <h2>{{ page.current_company | escape }}</h2>
+            <p class="now-role">{{ page.current_role | escape }}</p>
+          </div>
+          <p class="now-summary">{{ page.current_note | escape }}</p>
+          <svg class="service-sketch" viewBox="0 0 200 86" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path opacity=".55" d="M8 43h55M26 26h18l12 12h19m-49 22h18l12-12h19m62-5h55m-66-5h18l12-12h18m-48 22h18l12 12h18"/>
+            <g fill="var(--surface-container)">
+              <circle cx="8" cy="43" r="3"/><circle cx="26" cy="26" r="3"/><circle cx="174" cy="60" r="3"/><circle cx="192" cy="43" r="3"/>
+              <circle cx="26" cy="60" r="3" fill="#e9b17b"/><circle cx="174" cy="26" r="3" fill="#e9b17b"/>
             </g>
-            <use href="#west-truss" transform="translate(240 0) scale(-1 1)"/>
-            <path d="M9 65h62m-53 5h12m5 0h23m-6 5h19m7-10h14m57 0h12m7 0h63m-54 5h23m7 0h11m-53 5h21m-74 3h19m6-4h10" opacity=".45"/>
-            <path d="M97 65h30l-5 5h-20Zm6-1v-5h15l3 5m-12-4v4m5-4v4" stroke-width="1.4"/>
-            <path d="M103 73h17m6-2h6m-43 1h9" stroke="#bb7347"/>
+            <path d="m62 57 38-20 38 20-38 20Z" fill="#c2d5df"/>
+            <path d="m62 43 38-20 38 20-38 20Z" fill="#dce8ee"/>
+            <path d="m62 29 38-20 38 20-38 20Z" fill="var(--surface)"/>
+            <path d="m93 25-8 4 8 4m14-8 8 4-8 4m-4-11-6 14" stroke-width="2"/>
           </svg>
-          {% endif %}
           <div class="note-footer"><span>{{ page.current_period | escape }}</span><a href="#experience">Experience</a></div>
         </aside>
       </section>
@@ -153,5 +287,45 @@
     </main>
     <footer class="site-footer"><p>{{ page.full_name | escape }} <span aria-hidden="true">·</span> {{ page.location | escape }}</p><a href="#intro">Back to top</a></footer>
   </div>
+  <script>
+    (() => {
+      const scene = document.querySelector('.riverfront');
+      const toggle = document.querySelector('.motion-switch');
+      const root = document.documentElement;
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          const paused = root.classList.toggle('motion-paused');
+          const label = paused ? 'Resume motion' : 'Pause motion';
+          toggle.setAttribute('aria-label', label);
+          toggle.title = label;
+        });
+      }
+      if (!('IntersectionObserver' in window)) {
+        if (scene) scene.classList.add('in-view');
+        return;
+      }
+      if (scene) {
+        const visibility = new IntersectionObserver(([entry]) => {
+          scene.classList.toggle('in-view', entry.isIntersecting);
+        });
+        visibility.observe(scene);
+      }
+
+      // Keep every section readable by default. Only animate its first entrance from below.
+      const entrances = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entrances.unobserve(entry.target);
+          if (entry.boundingClientRect.top > innerHeight * .55) {
+            entry.target.classList.add('arrive');
+          }
+        }
+      }, { rootMargin: '0px 0px -32px' });
+      document.querySelectorAll(
+        '.now-note, .section-heading, .project-row, .contribution, .experience-row, .about-grid, .education, .contact-section'
+      ).forEach(item => entrances.observe(item));
+    })();
+  </script>
 </body>
 </html>
