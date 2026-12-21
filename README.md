@@ -1,77 +1,36 @@
-# Purna Chandra Saren · Portfolio
+# Purna Chandra Saren
 
-**Live website:** https://purna-dev.github.io/
+[Portfolio](https://purna-dev.github.io/) · [Edit the content](https://github.com/purna-dev/purna-dev.github.io/edit/main/index.md) · [Deployment history](https://github.com/purna-dev/purna-dev.github.io/actions)
 
-A static portfolio built with Jekyll, HTML, CSS and a small amount of JavaScript. GitHub Pages builds and hosts it. No npm install, API key, database or paid hosting is required.
+A static Jekyll site on GitHub Pages. The introduction leads to two pull requests, their source excerpts and a small browser demo of a MongoDB skill filter.
 
-## Update the content
+## Edit the page
 
-1. Edit [`index.md`](https://github.com/purna-dev/purna-dev.github.io/edit/main/index.md).
-2. Change the introduction, projects, technology groups, experience or education.
-3. Commit to `main`. GitHub Pages rebuilds automatically; the **Actions** tab shows the deployment result.
+Edit [index.md](index.md) and commit to `main`. GitHub Pages rebuilds the site automatically. Check the Actions tab if an update does not appear.
 
-The section between the two `---` lines is YAML front matter. Keep its indentation and quote text containing colons. The Markdown below the closing `---` supplies the About paragraphs. Normal content updates need only this file.
+The two `---` lines enclose the YAML data. Keep the indentation and quote any value containing a colon followed by a space. The Markdown after the second line supplies the About paragraphs.
 
-### Add a project
+### Feature a pull request
 
-Copy an entry under `projects:`. Describe what works today, and include one concrete implementation choice. Link to a live demo only when it is deployed and usable.
+Copy one entry in `contributions` and put the change you want readers to see first at the top. Keep the `short` label concise. The page links to the pull request at `url` and adds `/files` for the diff.
 
-```yaml
-  - title: Your project
-    type: Backend project
-    description: "What it does and who it helps."
-    detail: "One implementation decision worth exploring."
-    stack: [Python, FastAPI, PostgreSQL]
-    url: https://github.com/purna-dev/your-repository
-    code_url: https://github.com/purna-dev/your-repository/blob/main/README.md
-    code_label: Read the implementation
-```
+Use the permanent GitHub link to the exact lines in `source`, including the commit SHA. Set `file` and the starting `line`. Paste the excerpt under `code: |-` with consistent indentation. Put the local test result in `detail` and the PR number in `status`. Each PR links to its current review status on GitHub.
 
-The optional `contribution:` block highlights one open-source contribution. Keep its status accurate: a submitted pull request is not a merged contribution. Remove the whole block to hide it.
+Both excerpts are readable without JavaScript. Removing the list also removes its section and navigation link.
 
-### Edit the filter example
+### Feature a project
 
-`filter_demo:` contains the question, explanation, skill choices, sample listings and source link. It illustrates the Job Listings API's MongoDB `$in` rule: a listing matches if it has **any** selected skill. Selecting nothing gives no matches. These are explicitly labelled sample listings, evaluated locally without an API call.
+Copy an item under `projects`. Use `description` for what the project does, `detail` for one design decision and `stack` for a short list of tools. Link the repository in `url` and a specific implementation in `code_url`. The link text comes from `code_label`.
 
-Keep at least one skill and one sample. Sample skills should use the same spelling as the filter choices. The first skill is the default and reset selection. The example appears after the first project, so keep the Job Listings API first or update the example to match the featured project.
+The first project owns the optional `filter_demo`. Keep Job Listings API first while the demo is enabled. Each example job matches **any** selected skill, mirroring MongoDB’s `$in` operator. The first skill is selected on load and reset. All sample data stays in the browser.
 
-Without JavaScript, the initial selection is rendered by Jekyll and the full portfolio remains readable. The example and education use native HTML disclosures. The email address and social links always work; copying an email is an optional enhancement.
+## How it works
 
-## Files
+- [The layout](_layouts/portfolio.html) renders the HTML, icons and Howrah Bridge scene. It also handles the Kolkata clock, motion controls, switching between pull requests and syntax highlighting.
+- [The stylesheet](assets/site.css) includes layout, print styles and reduced-motion rules. Public Sans and Source Serif 4 are embedded as Latin WOFF2 fonts with their SIL Open Font Licenses.
+- [The script](assets/site.js) handles the sample listings and copying the email address. The email link works without clipboard access.
+- [Jekyll settings](_config.yml) point to the root of the GitHub Pages domain. Keep Pages set to build from `main` at `/(root)` with Jekyll enabled.
 
-| File | Purpose |
-| --- | --- |
-| `index.md` | Personal content, projects, experience and example data |
-| `_layouts/portfolio.html` | Semantic HTML and small inline SVG icons |
-| `assets/site.css` | Design tokens, embedded font, responsive and print styles |
-| `assets/site.js` | Optional skill filtering and email copying |
-| `assets/ROBOTO-LICENSE.txt` | License for the embedded Roboto font |
-| `_config.yml` | Jekyll and site URL settings |
+## Check a change
 
-## Design
-
-The site uses a slate-blue and cool-grey palette, clear type hierarchy and project rows with specific implementation notes. No third-party scripts, analytics, autoplay, tracking or visitor storage are used. Roboto's Latin variable font is embedded in the stylesheet, so no Google Fonts request is made by visitors. Roboto is distributed under the SIL Open Font License included in `assets/ROBOTO-LICENSE.txt`.
-
-Typography and state treatments are informed by [Material's typography guidance](https://material-web.dev/theming/typography/). The site implements its own small CSS system; it does not ship the Material component library. [Brittany Chiang](https://brittanychiang.com/) and [Lee Robinson](https://leerob.com/) were references for clear work histories and direct writing, respectively.
-
-| Token | Colour |
-| --- | --- |
-| Page | `#F7F8FA` |
-| Soft surface | `#EDF1F4` |
-| Raised surface | `#FFFFFF` |
-| Main text | `#243846` |
-| Body text | `#4C5E69` |
-| Secondary text | `#5E6C76` |
-| Accent | `#34566D` |
-| Selected control | `#DAE6EE` |
-| Divider | `#CFD8DE` |
-
-Keyboard focus indicators, a skip link, 48px primary controls, responsive layouts and reduced-motion support are included. Hover and disclosure transitions are brief; the system's reduced-motion preference disables them and smooth scrolling.
-
-## Publishing
-
-In **Settings → Pages**, keep **Deploy from a branch → main → /(root)**. Keep Jekyll enabled; do not add `.nojekyll`. A YAML error can prevent a build. Fix the indentation or quotation marks and commit again; check Actions for the result.
-
-See [GitHub's publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
-Keep new project case studies in Markdown first. If a backend becomes useful later, add it separately and keep this portfolio static.
+With Jekyll installed, run `jekyll serve` and open the local URL it prints. Check a narrow phone and a desktop viewport. Switch between contributions, follow the source links and compare the snippets with GitHub. Select Python and React together in the demo, then reset. Check keyboard focus and pause the ferry. With reduced motion enabled the scene stays still.
