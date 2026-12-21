@@ -3,141 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.full_name | escape }} — Software Engineer</title>
+  <title>{{ page.full_name | escape }} — {{ page.role | escape }}</title>
   <meta name="description" content="{{ page.intro | escape }}">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#f8f9f7">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page.full_name | escape }} — Software Engineer">
+  <meta property="og:title" content="{{ page.full_name | escape }} — {{ page.role | escape }}">
   <meta property="og:description" content="{{ page.intro | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
   <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23243846'/%3E%3Cpath d='M23 47V17h12a10 10 0 0 1 0 20H23' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision | default: 'editorial-1' }}">
-  <style>
-    .hero h1 { max-width: none; font-weight: 600; }
-    .hero-focus { text-wrap: balance; }
-    .section-heading h2, .contact-section h2 { font-weight: 550; }
-    .hero-copy .overline { flex-wrap: wrap; gap: 8px 16px; }
-    .location, .social-links a { display: inline-flex; align-items: center; gap: 6px; }
-    .location .icon { width: 16px; height: 16px; color: var(--primary); }
-    .hero-links .button { gap: 10px; }
-    .social-links .icon, .hero-links .icon { width: 18px; height: 18px; }
-    .hero-links .quiet-link:hover .icon { transform: none; }
-    .hero { display: block; padding: clamp(48px, 6vw, 80px) 0 48px; }
-    .hero-copy.with-river {
-      display: grid;
-      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-      column-gap: clamp(24px, 4vw, 60px);
-    }
-    .hero-text { grid-column: 1; }
-    .riverfront { position: relative; grid-column: 2; grid-row: 1 / 3; align-self: center; }
-    .river { display: block; width: 100%; color: var(--primary); }
-    .motion-switch {
-      position: absolute; bottom: -8px; right: 0; display: grid; place-items: center;
-      color: var(--on-surface-variant); width: 44px; height: 44px;
-      padding: 0; border: none; background: transparent; border-radius: 50%;
-    }
-    .motion-switch .icon { width: 26px; height: 26px; padding: 5px; border-radius: 50%; stroke-width: 2; background: var(--surface-container); }
-    .motion-switch:hover .icon { background: var(--primary-container); }
-    .motion-switch .play, .motion-paused .motion-switch .pause { display: none; }
-    .motion-paused .motion-switch .play { display: block; }
-    .hero .now-note {
-      margin-top: clamp(40px, 5vw, 64px); padding: 26px 32px;
-      display: grid; grid-template-columns: 1fr 1.45fr .95fr auto;
-      gap: 28px; align-items: center;
-    }
-    .now-company .overline { margin: 0 0 8px; }
-    .now-company .now-role { margin: 0; }
-    .now-note .now-summary { max-width: 42ch; font-size: .9375rem; }
-    .service-sketch { width: 100%; max-width: 218px; color: var(--primary); justify-self: center; }
-    .hero .now-note .note-footer {
-      display: block; margin: 0; padding: 0 0 0 28px; border: none;
-      border-left: 1px solid var(--outline); font-size: .875rem;
-    }
-    .note-footer a { display: flex; font-weight: 500; color: var(--primary); }
-    @media (min-width: 761px) and (max-width: 1000px) {
-      .hero-copy.with-river { grid-template-columns: 1.18fr 1fr; column-gap: 20px; }
-      .hero .now-note { gap: 16px; padding: 24px 20px; grid-template-columns: 1fr 1.26fr .9fr auto; }
-      .hero .now-note .note-footer { padding-left: 16px; font-size: .8125rem; }
-    }
-    @media (max-width: 760px) {
-      .hero { padding: 36px 0 40px; }
-      .hero-copy.with-river { display: block; }
-      .hero-copy .overline { margin-bottom: 16px; }
-      .hero-focus { margin-top: 16px; max-width: 40ch; }
-      .riverfront { max-width: 440px; margin: 12px auto 0; }
-      .hero-intro { margin-top: 16px; }
-      .hero-links { margin-top: 20px; }
-      .hero .now-note { margin-top: 36px; padding: 22px 24px 10px; grid-template-columns: 1fr auto; gap: 14px 20px; }
-      .hero .now-note > p.now-summary { grid-column: 1; grid-row: auto; }
-      .service-sketch { grid-column: 2; grid-row: 1 / 3; width: clamp(130px, 30vw, 194px); }
-      .hero .now-note .note-footer { display: flex; grid-column: 1 / -1; padding: 6px 0 0; border: none; border-top: 1px solid var(--outline); }
-    }
-    @media (max-width: 540px) {
-      .hero .now-note { grid-template-columns: 1fr; }
-      .service-sketch { grid-area: auto; width: 188px; }
-      .hero .now-note .note-footer { font-size: .8125rem; }
-    }
-    @media (max-width: 440px) {
-      .hero-copy .overline { gap: 6px 12px; letter-spacing: .035em; }
-      .hero-links, .social-links { column-gap: 18px; row-gap: 4px; }
-    }
-    @media (max-width: 360px) {
-      .hero-links { column-gap: 12px; }
-      .hero-links .button { padding-inline: 12px; gap: 6px; }
-      .social-links { column-gap: 12px; }
-    }
-    @media screen and (prefers-reduced-motion: no-preference) {
-      .riverfront .crossing { animation: crossing 32s linear -14s infinite; }
-      .riverfront .ferry { animation: bob 3.8s ease-in-out infinite alternate; }
-      .riverfront .flock { animation: flight 36s linear -13s infinite; }
-      .riverfront .wings { animation: glide 2.8s ease-in-out infinite; }
-      .riverfront .trailing { animation-delay: -1.6s; animation-duration: 3.4s; }
-      .riverfront .ripples { animation: shimmer 5.5s ease-in-out infinite alternate; }
-      @supports (animation-timeline: view()) {
-        .riverfront { view-timeline-name: --river; }
-        .sun {
-          animation: sunset linear both;
-          animation-timeline: --river;
-          animation-range: cover 45% cover 100%;
-        }
-        @keyframes sunset { to { transform: translateY(12px); } }
-      }
-      .riverfront:not(.in-view) .river *, .motion-paused .riverfront .river * { animation-play-state: paused; }
-      .arrive { animation: rise-in .52s var(--ease); }
-      .motion-paused .arrive, .arrive:focus-within { animation: none; }
-      @keyframes crossing {
-        0% { transform: translateX(-23px); opacity: 0; }
-        11%, 89% { opacity: 1; }
-        100% { transform: translateX(263px); opacity: 0; }
-      }
-      @keyframes bob { from { transform: translateY(-.55px); } to { transform: translateY(.65px); } }
-      @keyframes flight {
-        0% { transform: translate(-15px, 9px); opacity: 0; }
-        12% { opacity: 1; }
-        45% { transform: translate(97px, -3px); }
-        75% { transform: translate(174px, 6px); }
-        88% { opacity: 1; }
-        100% { transform: translate(240px, -9px); opacity: 0; }
-      }
-      @keyframes glide {
-        0%, 48%, 100% { transform: scaleY(1); }
-        61%, 86% { transform: scaleY(-.45); }
-        73% { transform: scaleY(1.3); }
-      }
-      @keyframes shimmer { to { transform: translateX(4px); opacity: .52; } }
-      @keyframes rise-in { from { opacity: .32; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    }
-    @media print, (prefers-reduced-motion: reduce) { .motion-switch { display: none; } }
-    @media print { .hero .now-note { break-inside: avoid; } }
-  </style>
-  <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.github.build_revision | default: 'editorial-1' }}" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision | default: 'river-2' }}">
+  <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.github.build_revision | default: 'river-2' }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56V20.5c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05a4.42 4.42 0 0 1 1.19 3.09c0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.68.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2Zm1.2 7.2h3V19h-3Zm1.5-4.8a1.76 1.76 0 1 0 0 3.52 1.76 1.76 0 1 0 0-3.52Zm3.52 4.8h2.9v1.34h.04a3.2 3.2 0 0 1 2.87-1.59c3.07 0 3.64 2.02 3.64 4.65V19h-3v-4.79c0-1.14-.03-2.61-1.61-2.61-1.61 0-1.86 1.24-1.86 2.53V19h-2.98Z"/></symbol>
@@ -145,100 +26,163 @@
     <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01m-1 6-3 2 3 2m6-4 3 2-3 2"/></symbol>
     <symbol id="i-workflow" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
     <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
-    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m12-10v2a5 5 0 0 1-5 5H6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pr" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M6 8v8M18 16V9a4 4 0 0 0-4-4h-2m3-3-3 3 3 3"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
   </svg>
   <div class="page-shell">
     <header class="site-header">
-      <a class="wordmark" href="#intro" aria-label="{{ page.full_name | escape }}, back to top"><span class="monogram" aria-hidden="true">ps.</span>{{ page.short_name | escape }}</a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <a class="wordmark" href="#intro" aria-label="{{ page.full_name | escape }}, back to top">
+        <svg aria-hidden="true" width="64" height="48" viewBox="0 0 70 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="3.5" d="M4 20C12 8 41 1 36 14 33 22 17 29 13 26M21 12C17 18 9 38 8 42c4-5 13-10 18-11M57 12C62 3 36 14 36 21c0 4 17 2 17 7 0 8-29 16-27 8 1-4 25-10 37-12"/>
+          <circle cx="60" cy="34" r="2.9" fill="#c76c34" stroke="none"/>
+        </svg>
+      </a>
+      <nav aria-label="Main">
+        {% if page.contributions.size > 0 %}<a href="#work">Open source</a>{% endif %}
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </header>
     <main id="main">
-      <section class="hero" id="intro" aria-labelledby="hero-title">
-        <div class="hero-copy{% if page.location contains 'Kolkata' %} with-river{% endif %}">
-          <div class="hero-heading">
-            <p class="overline">{{ page.role | escape }} <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ page.location | escape }}</span></p>
-            <h1 id="hero-title">{{ page.full_name | escape }}</h1>
-            <p class="hero-focus">{{ page.headline | escape }}</p>
+      <section class="hero{% if page.location contains 'Kolkata' %} with-river{% endif %}" id="intro" aria-labelledby="hero-title">
+        <div class="identity">
+          <h1 id="hero-title">{{ page.full_name | escape }}</h1>
+          <p class="role">{{ page.role | escape }} at <a href="#experience">{{ page.current_company | escape }}</a></p>
+          <p class="intro">{{ page.intro | escape }}</p>
+          <div class="social-links">
+            <a href="{{ page.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+            <a href="{{ page.linkedin | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            <a href="mailto:{{ page.email | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
           </div>
-          {% if page.location contains 'Kolkata' %}
-          <div class="riverfront">
-            <!-- Howrah Bridge and a ferry on the Hooghly. -->
-            <svg class="river" viewBox="-4 -22 248 124" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle class="sun" cx="157" cy="15" r="22" fill="#e9b17b" stroke="none"/>
-              <path d="M12 10h18m-12-3h6m89 11h32m-22 4h8m38-16h25m4 0h6m-20 4h6" stroke="#c9d5db" stroke-width=".8"/>
-              <g class="flock" transform="translate(76 0)" stroke-width="1.1">
-                <path class="wings" d="M-5-1Q-2-2 0 1Q1-2 5-3"/>
-                <g transform="translate(14 6) scale(.78)"><path class="wings trailing" d="M-5-1Q-2-2 0 1Q1-2 5-3"/></g>
-                <g transform="translate(-13 8) scale(.55)"><path class="wings" d="M-5-1Q-2-2 0 1Q1-2 5-3"/></g>
+        </div>
+        {% if page.location contains 'Kolkata' %}
+        <figure class="riverfront" aria-label="Howrah Bridge over the Hooghly in Kolkata">
+          <svg class="river" viewBox="0 0 600 280" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <defs>
+              <!-- The two mirrored cantilevers meet at the suspended span. -->
+              <g id="cantilever">
+                <path d="M12 180 127 91h13l44 26 48 19 30 6h38M14 181l114-44h11l61 26h100" stroke-width="3.4"/>
+                <path d="M119 183l8-92h13l8 92M125 183l7-91m3 0 8 91" stroke-width="2.2"/>
+                <path d="M127 95l11 9-13 10 15 10-17 12 19 14-22 16 25 15m-17-76 11-10m-14 28 14-10m-16 37 19-13m-22 43 23-15" stroke-width="1.25"/>
+                <path d="m22 173 12-1-1-8 17 2-1-14 19 7-2-21 21 13-3-26 24 18-4-34 18 21M143 99l14 46 9-37 16 47 3-37 15 45 14-34 19 34 6-25 19 25 23-21 19 21" stroke-width="2"/>
+                <path d="M34 172v10m16-16v16m18-22v22m19-31v31m21-39v39m49-37v37m25-27v27m18-19v19m33-19v19m25-19v19m24-19v19" stroke-width="1.7"/>
+                <path d="M13 182h287M12 188h288M14 185h286" stroke-width="2"/>
+                <path d="M101 180v-8h-4m67 8v-8h-4m63 8v-8h-4m65 8v-8h-4M127 90v-6m13 6v-6" stroke-width="1.25"/>
+                <path fill="currentColor" d="M119 189h29l-5 7v16h-18v-16ZM121 211h26v5h-26Z"/>
+                <path d="M128 196v13m3-13v13m3-13v13" stroke="#b5c8c9" stroke-width="1.2"/>
               </g>
-              <path fill="#e2e9ec" stroke="none" d="M1 65V47h7V35h5v-3h3v3h5v12h4V31h4V20h4v11h4v17h9v17ZM193 65V44h6v-8h5v5h6V30h3v-4h3v4h4v15h6V35h7v12h5v18Z"/>
-              <path d="M1 52h238M5 55h230M48 51l3-31h5l3 31m122 0 3-31h5l3 31M52 56v9m4-9v9m128-9v9m4-9v9" stroke-width="1.45"/>
-              <g id="west-truss">
-                <path d="m5 50 46-30m5 0 19 9 19 6 14 2h12M6 50l46-13 28 7h40" stroke-width="1.4"/>
-                <path d="m14 44 9 1-1-6 10 3-1-9 10 6-1-12 9 10m9-15 8 18 9-11 6 15 13-9 4 9 10-7 7 7M15 48v4m9-7v7m9-10v10m9-12v12m24-11v11m15-8v8m17-8v8m17-8v8" opacity=".8"/>
+              <g id="gull" stroke-width="2.4"><path class="wings" d="M-10-3Q-4-4 0 2 3-6 11-7"/></g>
+              <g id="ghat" fill="currentColor" stroke="none">
+                <path d="M0 23V11h4V7h3a9 9 0 0 1 7-6l1-5 1 5a9 9 0 0 1 7 6h3v4h4v12Z"/>
+                <path d="M5 22v-7m5 7v-7m5 7v-7m5 7v-7m5 7v-7" stroke="#f7f8f6" stroke-width="2"/>
               </g>
-              <use href="#west-truss" transform="translate(240 0) scale(-1 1)"/>
-              <path d="M1 65h238M18 70h12m5 0h23m-6 5h19m7-5h14m57 0h12m7 0h57m-48 5h23m7 0h11M32 83h22m122 0h29M63 88h22m46 4h9" stroke-width=".8" opacity=".36"/>
-              <g class="ripples" stroke-width=".9">
-                <path d="M45 72h6m2 0h9m-18 6h13m-10 2h5m124-8h19m-15 6h8m-5 2h12M12 76h12m84-5h10m-44 9h16m-52 7h9m72 5h7m60-3h14" opacity=".46"/>
-                <path d="M140 69h31m-28 4h9m5 0h9m-18 4h12m-19 4h20m-11 4h6m-2 5h6" stroke="#d88d50" opacity=".76"/>
+            </defs>
+            <circle class="sun" cx="395" cy="97" r="64" fill="#e99858" stroke="none"/>
+            <g stroke="#b6c9ce" stroke-width="1.4">
+              <path d="M29 87h61m-48-6h23m158 6h44m-17 6h32m167-42h49m-25 6h63m-20 6h15M302 60h42m-17 5h41"/>
+              <path d="M78 114h48m-22-6h19m199-2h54m-13 6h34m112-10h56m-16 6h28" opacity=".72"/>
+            </g>
+            <g class="flock" transform="translate(220 47)">
+              <use href="#gull" transform="rotate(-7)"/>
+              <g transform="translate(34 14) scale(.72) rotate(14)"><path class="wings trailing" d="M-10-3Q-4-4 0 2 3-6 11-7" stroke-width="2.5"/></g>
+              <use href="#gull" transform="translate(-30 23) scale(.62)"/>
+            </g>
+            <g fill="#cfddde" stroke="none">
+              <path d="M12 211v-41h17v-24h6v-4h12v5h6v39h12v-50h5v-6h7v-18h2v18h5v6h6v25h22v17h33v-9h12v-15h9v-8h14v20h17v7h6v-23h19v5h8v42h35v-15h21v-11h13v21h46v-15h8v-22h7v-5h10v-6h3v6h9v8h6v32h13v-26h8v-36h8v-6h13v8h3v41h13v-21h17v9h26v16h11v-41h8v-11h12v7h4v34h21v-19h15v-10h9v8h7v46h13v-21h12v42Z"/>
+            </g>
+            <g fill="#8caab1" stroke="none">
+              <path d="M11 214v-24h27v-15h11v14h27v-3h20v17h36v-13h27v7h22v-17h17v12h17v-9h10v12h36v-12h17v14h37v-9h17v4h53v-11h23v20h32v-14h39v-8h18v16h36v-10h37v14h17v15Z"/>
+            </g>
+            <g color="#567a85">
+              <use href="#ghat" x="47" y="175"/>
+              <use href="#ghat" x="512" y="179"/>
+              <path d="M14 213v-13q8-9 16-4 10-15 20-1h40q13-15 21 2l18 1v16M472 212v-12h22q11-14 21-1h29q6-12 16-3 8-13 19 1l8 1v15" stroke="none" fill="currentColor"/>
+            </g>
+            <path d="M0 214h600" stroke-width="1.5"/>
+            <use href="#cantilever"/><use href="#cantilever" transform="translate(600 0) scale(-1 1)"/>
+            <g stroke="#8da8ae" stroke-width="1.7">
+              <path d="M19 220h77m14 3h44m24-3h84m21 3h42m93-3h42m7 4h25m11-4h78M7 234h52m21 7h73m-24-9h59m-16 12h60m100-4h38m56-3h81m26-3h37m-97 11h45m-358 9h35m12 5h38m48-5h67m50-4h30m-189 18h16m60-1h42"/>
+              <g class="ripples">
+                <path d="M49 226h76m-25 3h45m-89 19h34m9 0h26m109-20h35m20 2h25m166-1h70m-36 11h47m-131 15h38m-355 1h24m187-8h14m-92 17h29m75-6h42"/>
+                <path stroke="#dd9157" stroke-width="2.1" d="M344 219h96m-73 5h49m8 0h16m-89 6h45m9 0h22m-52 5h42m-64 7h27m8 0h35m-45 6h28m-7 6h19m-40 2h13m-5 8h22m-19 6h8"/>
               </g>
-              <g class="crossing" transform="translate(103 0)">
-                <path d="M-31 83h12m-5 3h11m5 1h14m4-2h5" stroke-width=".9" opacity=".52"/>
-                <g class="ferry" stroke-width="1.2" fill="var(--surface)">
-                  <path d="M-10 77v-6H8l4 6m-16-6v6m6-6v6M-13 71H8M-5 71v-3"/>
-                  <path d="M-15 77h31l-5 5h-21Z" fill="currentColor"/>
-                  <path d="M-10 79h19" stroke="#f2c89e" stroke-width=".8"/>
-                </g>
+            </g>
+            <g class="crossing" transform="translate(230 0)">
+              <path d="M-97 249h57m-30 5h36m13-2h41m0-3h36" stroke="#698b96" stroke-width="1.8"/>
+              <g class="ferry" stroke-width="2">
+                <path d="M-42 232v-14h50l9 14M-15 218v-9h18l5 9m-17-9v-9m-2 8h19m-54 10h57" fill="#f7f8f6"/>
+                <path d="M-36 223h32v6h-32Zm38 0h5l3 6H2Z" fill="currentColor" stroke="none"/>
+                <path d="M-28 222v8m8-8v8m8-8v8" stroke="#f7f8f6" stroke-width="1.7"/>
+                <path d="M-51 232h72l17-5-12 17h-66Z" fill="currentColor"/>
+                <path d="M-44 236h61l12-3" stroke="#f5b46e"/>
+                <path d="M-9 201h-12l5 3-5 2h12Z" fill="#ce6c31" stroke="none"/>
               </g>
-            </svg>
+            </g>
+          </svg>
+          <figcaption>
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            {{ page.location | escape }}<time id="kolkata-clock" hidden></time>
             <button class="motion-switch" type="button" aria-label="Pause motion" title="Pause motion" hidden>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="M7 4l12 8-12 8Z"/></svg>
             </button>
-          </div>
-          {% endif %}
-          <div class="hero-text">
-            <p class="hero-intro">{{ page.intro | escape }}</p>
-            <div class="hero-links">
-              <a class="button" href="#work"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>View selected work</a>
-              <a class="quiet-link" href="{{ page.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-            </div>
-          </div>
-        </div>
-        <aside class="now-note" aria-label="Current role">
-          <div class="now-company">
-            <p class="overline"><span class="status-dot" aria-hidden="true"></span>Currently</p>
-            <h2>{{ page.current_company | escape }}</h2>
-            <p class="now-role">{{ page.current_role | escape }}</p>
-          </div>
-          <p class="now-summary">{{ page.current_note | escape }}</p>
-          <svg class="service-sketch" viewBox="0 0 200 86" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-            <path opacity=".55" d="M8 43h55M26 26h18l12 12h19m-49 22h18l12-12h19m62-5h55m-66-5h18l12-12h18m-48 22h18l12 12h18"/>
-            <g fill="var(--surface-container)">
-              <circle cx="8" cy="43" r="3"/><circle cx="26" cy="26" r="3"/><circle cx="174" cy="60" r="3"/><circle cx="192" cy="43" r="3"/>
-              <circle cx="26" cy="60" r="3" fill="#e9b17b"/><circle cx="174" cy="26" r="3" fill="#e9b17b"/>
-            </g>
-            <path d="m62 57 38-20 38 20-38 20Z" fill="#c2d5df"/>
-            <path d="m62 43 38-20 38 20-38 20Z" fill="#dce8ee"/>
-            <path d="m62 29 38-20 38 20-38 20Z" fill="var(--surface)"/>
-            <path d="m93 25-8 4 8 4m14-8 8 4-8 4m-4-11-6 14" stroke-width="2"/>
-          </svg>
-          <div class="note-footer"><span>{{ page.current_period | escape }}</span><a href="#experience">Experience</a></div>
-        </aside>
+          </figcaption>
+        </figure>
+        {% endif %}
       </section>
 
-      <section class="section" id="work" aria-labelledby="work-title">
-        <div class="section-heading"><h2 id="work-title">Selected work</h2><p>{{ page.project_intro | escape }}</p></div>
-        <div class="project-list">
-          {% for project in page.projects %}
-          <article class="project-row">
-            <div class="project-heading"><p class="overline">{{ project.type | escape }}</p><h3><a href="{{ project.url | escape }}">{{ project.title | escape }}</a></h3><ul class="technologies" aria-label="Technologies used">{% for tool in project.stack %}<li>{{ tool | escape }}</li>{% endfor %}</ul></div>
-            <div class="project-description"><p>{{ project.description | escape }}</p><p class="implementation">{{ project.detail | escape }}</p><a class="inline-link" href="{{ project.code_url | escape }}">{{ project.code_label | escape }}</a></div>
-          </article>
-          {% if forloop.first %}
+      {% if page.contributions.size > 0 %}
+      <section id="work" class="chapter" aria-labelledby="work-title">
+        <div class="chapter-head">
+          <h2 id="work-title">Open source</h2>
+          <div class="switcher" role="group" aria-label="Choose a contribution" hidden>
+            {% for pr in page.contributions %}
+            <button aria-controls="change-{{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ pr.short | escape }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        {% for pr in page.contributions %}
+        <article class="change" id="change-{{ forloop.index }}">
+          <div>
+            <h3>{{ pr.title | escape }}</h3>
+            <p>{{ pr.description | escape }}</p>
+            <div class="links">
+              <a href="{{ pr.url | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-pr"/></svg>{{ pr.project | escape }} · {{ pr.status | escape }}</a>
+              <a href="{{ pr.url | escape }}/files">View diff <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+          <figure class="snippet">
+            <figcaption>
+              <a href="{{ pr.source | escape }}" title="Open these lines on GitHub">{{ pr.file | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <span>{{ pr.detail | escape }}</span>
+            </figcaption>
+            <pre><code data-start="{{ pr.line | escape }}">{{ pr.code | escape }}</code></pre>
+          </figure>
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      <section class="chapter" id="projects" aria-labelledby="projects-title">
+        <div class="chapter-head"><h2 id="projects-title">Projects</h2></div>
+        {% for project in page.projects %}
+        <article class="project-row">
+          <div>
+            <h3><a href="{{ project.url | escape }}">{{ project.title | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+            <p class="stack">{{ project.stack | join: ' · ' | escape }}</p>
+          </div>
+          <div>
+            <p>{{ project.description | escape }} {{ project.detail | escape }}</p>
+            <div class="links">
+              <a href="{{ project.code_url | escape }}">{{ project.code_label | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+          {% if forloop.first and page.filter_demo %}
           <details class="engineering-note" id="playground">
-            <summary><span><span class="overline">{{ page.filter_demo.title | escape }}</span><span class="note-question">{{ page.filter_demo.question | escape }}</span></span><svg class="icon disclosure" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <summary>{{ page.filter_demo.title | escape }}<svg class="icon disclosure" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div class="note-content">
               <p>{{ page.filter_demo.description | escape }}</p>
               {% assign initial_skill = page.filter_demo.skills | first %}
@@ -254,38 +198,85 @@
             </div>
           </details>
           {% endif %}
+        </article>
+        {% endfor %}
+      </section>
+
+      <section class="chapter" id="experience" aria-labelledby="experience-title">
+        <div class="chapter-head"><h2 id="experience-title">Experience</h2></div>
+        {% for item in page.experience %}
+        <article class="experience-row">
+          <div>
+            <h3>{{ item.company | escape }}</h3>
+            <p class="period">{{ item.period | escape }}</p>
+            {% if forloop.first %}
+          <svg class="service-sketch" viewBox="0 0 200 86" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path opacity=".55" d="M8 43h55M26 26h18l12 12h19m-49 22h18l12-12h19m62-5h55m-66-5h18l12-12h18m-48 22h18l12 12h18"/>
+            <g fill="var(--surface-container)">
+              <circle cx="8" cy="43" r="3"/><circle cx="26" cy="26" r="3"/><circle cx="174" cy="60" r="3"/><circle cx="192" cy="43" r="3"/>
+              <circle cx="26" cy="60" r="3" fill="#e9b17b"/><circle cx="174" cy="26" r="3" fill="#e9b17b"/>
+            </g>
+            <path d="m62 57 38-20 38 20-38 20Z" fill="#c2d5df"/>
+            <path d="m62 43 38-20 38 20-38 20Z" fill="#dce8ee"/>
+            <path d="m62 29 38-20 38 20-38 20Z" fill="var(--surface)"/>
+            <path d="m93 25-8 4 8 4m14-8 8 4-8 4m-4-11-6 14" stroke-width="2"/>
+          </svg>
+            {% endif %}
+          </div>
+          <div>
+            <p class="job">{{ item.role | escape }}</p>
+            <p>{{ item.description | escape }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+
+      <section class="chapter" id="about" aria-labelledby="about-title">
+        <div class="chapter-head"><h2 id="about-title">About me</h2></div>
+        <div class="about-grid">
+          <div class="prose">
+            {{ content }}
+            <h3>{{ page.focus_title | escape }}</h3>
+            <p>{{ page.focus_description | escape }}</p>
+          </div>
+          <div class="tools">
+          {% for group in page.stack %}
+            <div class="tool-group">
+              <svg class="icon" aria-hidden="true"><use href="#i-{{ group.icon | escape }}"/></svg>
+              <div><h3>{{ group.name | escape }}</h3><p>{{ group.tools | join: ' · ' | escape }}</p></div>
+            </div>
           {% endfor %}
+          </div>
         </div>
-        {% if page.contribution %}
-        <article class="contribution"><div class="contribution-label"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg><span class="overline">Open source</span></div><div><p class="contribution-project">{{ page.contribution.project | escape }}</p><h3><a href="{{ page.contribution.url | escape }}">{{ page.contribution.title | escape }}</a></h3><p>{{ page.contribution.description | escape }}</p><p class="contribution-detail">{{ page.contribution.detail | escape }}</p><a class="inline-link" href="{{ page.contribution.url | escape }}">{{ page.contribution.status | escape }}</a></div></article>
-        {% endif %}
+        <details class="education">
+          <summary>Education<svg class="icon disclosure" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="education-grid">
+          {% for item in page.education %}
+            <article>
+              <h3>{{ item.degree | escape }}</h3>
+              <p>{{ item.institution | escape }}</p>
+              <p class="period">{{ item.period | escape }} · {{ item.detail | escape }}</p>
+            </article>
+          {% endfor %}
+          </div>
+        </details>
       </section>
-
-      <section class="section" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading"><h2 id="experience-title">Experience</h2><p>Teams and roles I've worked in.</p></div>
-        <div class="experience-list">{% for item in page.experience %}<article class="experience-row"><p class="period">{{ item.period | escape }}</p><div><h3>{{ item.company | escape }}</h3><p class="experience-role">{{ item.role | escape }}</p><p>{{ item.description | escape }}</p></div></article>{% endfor %}</div>
-      </section>
-
-      <section class="section" id="about" aria-labelledby="about-title">
-        <div class="section-heading"><h2 id="about-title">About me</h2><p>A little context behind the code.</p></div>
-        <div class="about-grid"><div class="about-copy">{{ content }}<aside class="learning-note"><p class="overline">{{ page.focus_title | escape }}</p><p>{{ page.focus_description | escape }}</p></aside></div><div class="toolkit"><h3>Technologies I've worked with</h3><p class="toolkit-intro">{{ page.stack_intro | escape }}</p>{% for group in page.stack %}<div class="tool-group"><svg class="icon" aria-hidden="true"><use href="#i-{{ group.icon | escape }}"/></svg><div><h4>{{ group.name | escape }}</h4><p>{{ group.tools | join: ' · ' | escape }}</p></div></div>{% endfor %}</div></div>
-        <details class="education"><summary><span>Education</span><svg class="icon disclosure" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="education-grid">{% for item in page.education %}<article><p class="period">{{ item.period | escape }}</p><h3>{{ item.degree | escape }}</h3><p>{{ item.institution | escape }}</p><p class="education-detail">{{ item.detail | escape }}</p></article>{% endfor %}</div></details>
-      </section>
-
-      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-        <div><p class="overline">Get in touch</p><h2 id="contact-title">{{ page.contact_title | escape }}</h2><p>{{ page.contact_text | escape }}</p></div>
-        <div class="contact-links">
-          <a class="email-link" href="mailto:{{ page.email | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{ page.email | escape }}</a>
-          <div class="social-links">
-            <a href="{{ page.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-            <a href="{{ page.linkedin | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <section class="chapter" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="contact-body">
+          <p>{{ page.contact_text | escape }}</p>
+          <div class="links">
+            <a href="mailto:{{ page.email | escape }}">{{ page.email | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
             <button id="copy-email" type="button" data-email="{{ page.email | escape }}" hidden>Copy email</button>
           </div>
-          <p class="sr-only" id="copy-status" role="status"></p>
+          <span class="sr-only" id="copy-status" role="status"></span>
         </div>
       </section>
     </main>
-    <footer class="site-footer"><p>{{ page.full_name | escape }} <span aria-hidden="true">·</span> {{ page.location | escape }}</p><a href="#intro">Back to top</a></footer>
+    <footer>
+      <p>{{ page.full_name | escape }} · {{ page.location | escape }}</p>
+      <a href="#intro">Back to top <svg class="icon up" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </footer>
   </div>
   <script>
     (() => {
@@ -296,35 +287,88 @@
         toggle.hidden = false;
         toggle.addEventListener('click', () => {
           const paused = root.classList.toggle('motion-paused');
-          const label = paused ? 'Resume motion' : 'Pause motion';
-          toggle.setAttribute('aria-label', label);
-          toggle.title = label;
+          toggle.title = paused ? 'Resume motion' : 'Pause motion';
+          toggle.setAttribute('aria-label', toggle.title);
         });
       }
-      if (!('IntersectionObserver' in window)) {
-        if (scene) scene.classList.add('in-view');
-        return;
-      }
-      if (scene) {
-        const visibility = new IntersectionObserver(([entry]) => {
+      if (scene && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
           scene.classList.toggle('in-view', entry.isIntersecting);
-        });
-        visibility.observe(scene);
+        }).observe(scene);
+      } else if (scene) {
+        scene.classList.add('in-view');
       }
 
-      // Keep every section readable by default. Only animate its first entrance from below.
-      const entrances = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entrances.unobserve(entry.target);
-          if (entry.boundingClientRect.top > innerHeight * .55) {
-            entry.target.classList.add('arrive');
-          }
+      // Both changes remain readable when scripting is unavailable.
+      const switcher = document.querySelector('.switcher');
+      if (switcher) {
+        const buttons = [...switcher.querySelectorAll('button')];
+        const panels = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+        function show(index) {
+          buttons.forEach((button, i) => {
+            button.setAttribute('aria-pressed', String(i === index));
+            panels[i].hidden = i !== index;
+          });
         }
-      }, { rootMargin: '0px 0px -32px' });
-      document.querySelectorAll(
-        '.now-note, .section-heading, .project-row, .contribution, .experience-row, .about-grid, .education, .contact-section'
-      ).forEach(item => entrances.observe(item));
+        buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+        const selected = panels.findIndex(p => '#' + p.id === location.hash);
+        show(Math.max(selected, 0));
+        switcher.hidden = buttons.length < 2;
+      }
+      if (location.hash === '#playground' && document.getElementById('playground')) {
+        document.getElementById('playground').open = true;
+      }
+      // Render the source text as text nodes, including when editing excerpts in index.md.
+      document.querySelectorAll('.snippet code').forEach(block => {
+        const lines = block.textContent.split('\n');
+        block.textContent = '';
+        lines.forEach((line, i) => {
+          const row = document.createElement('span');
+          row.className = 'source-line';
+          row.dataset.number = Number(block.dataset.start) + i;
+          const pattern = /("[^"]*"|\b(?:return|for|in|None|False|True|dict|list|str|int|Query|\d+)\b)/g;
+          for (const piece of line.split(pattern)) {
+            if (!piece) continue;
+            if (/^(return|for|in)$/.test(piece) || /^"|^(None|False|True|dict|list|str|int|Query|\d+)$/.test(piece)) {
+              const token = document.createElement('span');
+              token.className = piece.startsWith('"') ? 'string' : /^(return|for|in)$/.test(piece) ? 'keyword' : 'type';
+              token.textContent = piece;
+              row.append(token);
+            } else {
+              // Keep identifiers intact on narrow displays without changing copied Python.
+              piece.split(/([.(])/).forEach(part => {
+                row.append(part);
+                if (part === '.' || part === '(') row.append(document.createElement('wbr'));
+              });
+            }
+          }
+          block.append(row);
+          if (i + 1 < lines.length) block.append('\n');
+        });
+      });
+      if ('IntersectionObserver' in window) {
+        const entrances = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entrances.unobserve(entry.target);
+            if (entry.boundingClientRect.top > innerHeight * .55) entry.target.classList.add('arrive');
+          }
+        }, { rootMargin: '0px 0px -20px' });
+        document.querySelectorAll('.chapter').forEach(item => entrances.observe(item));
+      }
+      const clock = document.getElementById('kolkata-clock');
+      if (clock && window.Intl) {
+        const local = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
+        });
+        function tick() {
+          clock.textContent = local.format(new Date()) + ' IST';
+          clock.dateTime = new Date().toISOString();
+        }
+        tick();
+        clock.hidden = false;
+        setInterval(tick, 30000);
+      }
     })();
   </script>
 </body>
