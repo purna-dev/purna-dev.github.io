@@ -157,7 +157,7 @@
           <figure class="snippet">
             <figcaption>
               <a href="{{ pr.source | escape }}" title="Open these lines on GitHub">{{ pr.file | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <span>{{ pr.detail | escape }}</span>
+              {% if pr.tests %}<a class="test-link" href="{{ pr.tests | escape }}" title="Read the integration tests">{{ pr.detail | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>{% else %}<span>{{ pr.detail | escape }}</span>{% endif %}
             </figcaption>
             <pre><code data-start="{{ pr.line | escape }}">{{ pr.code | escape }}</code></pre>
           </figure>
@@ -170,33 +170,66 @@
         <div class="chapter-head"><h2 id="projects-title">Projects</h2></div>
         {% for project in page.projects %}
         <article class="project-row">
-          <div>
+          <div class="project-note">
             <h3><a href="{{ project.url | escape }}">{{ project.title | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
             <p class="stack">{{ project.stack | join: ' · ' | escape }}</p>
-          </div>
-          <div>
-            <p>{{ project.description | escape }} {{ project.detail | escape }}</p>
+            <p class="decision">{{ project.description | escape }} {{ project.detail | escape }}</p>
             <div class="links">
               <a href="{{ project.code_url | escape }}">{{ project.code_label | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
             </div>
           </div>
-          {% if forloop.first and page.filter_demo %}
-          <details class="engineering-note" id="playground">
-            <summary>{{ page.filter_demo.title | escape }}<svg class="icon disclosure" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div class="note-content">
-              <p>{{ page.filter_demo.description | escape }}</p>
-              {% assign initial_skill = page.filter_demo.skills | first %}
-              <div class="filter-demo" id="filter-demo">
-                <div class="filter-toolbar" id="filter-controls" role="group" aria-label="Filter example listings by skill" hidden>{% for skill in page.filter_demo.skills %}<button class="filter-chip" type="button" data-skill="{{ skill | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="chip-check" aria-hidden="true">✓</span>{{ skill | escape }}</button>{% endfor %}<button type="button" class="filter-reset" id="filter-reset">Reset</button></div>
-                <div class="query-line"><span class="overline">MongoDB filter</span><code id="filter-query">{ skills: { $in: ["{{ initial_skill | escape }}"] } }</code></div>
-                <p id="filter-status" class="filter-status" role="status" aria-live="polite">Listings matching {{ initial_skill | escape }}.</p>
-                <ul class="sample-list">{% for sample in page.filter_demo.samples %}<li data-sample-skills="{{ sample.skills | jsonify | escape }}" {% unless sample.skills contains initial_skill %}hidden{% endunless %}><span>{{ sample.title | escape }}</span><small>{{ sample.skills | join: ' · ' | escape }}</small></li>{% endfor %}</ul>
-                <p id="filter-empty" class="empty-state" hidden>Choose at least one skill to see matching listings.</p>
-                <noscript><p class="demo-caption">{{ initial_skill | escape }} is selected in this static example. Enable JavaScript to try another filter.</p></noscript>
+          {% if project.demo == 'skills' and page.filter_demo %}
+          {% assign initial_skill = page.filter_demo.skills | first %}
+          <div class="example" id="playground">
+            <div id="filter-demo">
+              <div class="sample-head">
+                <h4>{{ page.filter_demo.title | escape }}</h4>
+                <div class="filter-toolbar" id="filter-controls" role="group" aria-label="Filter example listings by skill" hidden>
+                  {% for skill in page.filter_demo.skills %}
+                  <button class="filter-chip" type="button" data-skill="{{ skill | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="chip-check" aria-hidden="true">✓</span>{{ skill | escape }}</button>
+                  {% endfor %}
+                  <button type="button" class="filter-reset" id="filter-reset">Reset</button>
+                </div>
               </div>
-              <div class="note-end"><p class="demo-caption">{{ page.filter_demo.note | escape }}</p><a class="inline-link" href="{{ page.filter_demo.source | escape }}">Read the implementation</a></div>
+              <code id="filter-query">{ skills: { $in: ["{{ initial_skill | escape }}"] } }</code>
+              <p id="filter-status" class="sr-only" role="status">Listings matching {{ initial_skill | escape }}.</p>
+              <ul class="sample-list">
+                {% for sample in page.filter_demo.samples %}
+                <li data-sample-skills="{{ sample.skills | jsonify | escape }}" {% unless sample.skills contains initial_skill %}hidden{% endunless %}>
+                  <span>{{ sample.title | escape }}</span><small>{{ sample.skills | join: ' · ' | escape }}</small>
+                </li>
+                {% endfor %}
+              </ul>
+              <p id="filter-empty" hidden>Choose at least one skill to see matching listings.</p>
             </div>
-          </details>
+          </div>
+          {% elsif project.demo == 'currency' and page.currency_demo %}
+          {% assign money = page.currency_demo %}
+          {% assign last_price = money.prices_usd | last %}
+          <div class="example" id="fairbook" data-prices="{{ money.prices_usd | jsonify | escape }}" data-shares="{{ money.shares | escape }}" data-rate="{{ money.inr_per_usd | escape }}">
+            <div class="sample-head">
+              <h4>{{ money.title | escape }}</h4>
+              <div class="filter-toolbar" role="group" aria-label="Display currency" hidden>
+                <button type="button" class="filter-chip" aria-pressed="true">USD</button>
+                <button type="button" class="filter-chip" aria-pressed="false">INR</button>
+              </div>
+            </div>
+            <div class="position">
+              <div role="status" aria-atomic="true">
+                <strong id="holding">${{ last_price | times: money.shares }}</strong>
+                <p id="basis">{{ money.shares }} shares × ${{ last_price }}</p>
+              </div>
+              <figure hidden>
+                <svg viewBox="0 0 226 68" aria-hidden="true" fill="none">
+                  <path d="M6 62H220M6 34H220M6 6H220" stroke="var(--line)" stroke-dasharray="3 4"/>
+                  <polyline stroke="var(--primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                  <circle r="4" fill="var(--accent)"/>
+                </svg>
+                <figcaption></figcaption>
+              </figure>
+            </div>
+            <p class="example-rate">Fixed sample rate · $1 = ₹<span>{{ money.inr_per_usd }}</span></p>
+          </div>
           {% endif %}
         </article>
         {% endfor %}
@@ -315,9 +348,47 @@
         show(Math.max(selected, 0));
         switcher.hidden = buttons.length < 2;
       }
-      if (location.hash === '#playground' && document.getElementById('playground')) {
-        document.getElementById('playground').open = true;
+      // Render the same stored USD position in either display currency.
+      function setupPosition(sample) {
+        const prices = JSON.parse(sample.dataset.prices);
+        const shares = Number(sample.dataset.shares);
+        const rate = Number(sample.dataset.rate);
+        if (!Array.isArray(prices) || prices.length < 2 ||
+            !prices.concat(shares, rate).every(n => Number.isFinite(n) && n > 0)) return;
+
+        const chart = sample.querySelector('figure');
+        const low = Math.min(...prices);
+        const range = Math.max(...prices) - low;
+        const points = prices.map((price, i) => [
+          6 + 214 * i / (prices.length - 1),
+          range ? 62 - 56 * (price - low) / range : 34
+        ]);
+        chart.querySelector('polyline').setAttribute('points', points.join(' '));
+        const marker = chart.querySelector('circle');
+        marker.setAttribute('cx', 220);
+        marker.setAttribute('cy', points[points.length - 1][1]);
+        chart.hidden = false;
+
+        const controls = sample.querySelector('[role="group"]');
+        const buttons = controls.querySelectorAll('button');
+        function display(currency) {
+          const inr = currency === 'INR';
+          const format = new Intl.NumberFormat(inr ? 'en-IN' : 'en-US', { style: 'currency', currency });
+          const convert = value => format.format(inr ? value * rate : value);
+          const price = prices[prices.length - 1];
+          sample.querySelector('#holding').textContent = convert(price * shares);
+          sample.querySelector('#basis').textContent = shares + (shares === 1 ? ' share' : ' shares') + ' × ' + convert(price);
+          chart.querySelector('figcaption').textContent = prices.length + ' days · ' + convert(prices[0]) + ' → ' + convert(price);
+          buttons.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === currency)));
+        }
+        sample.querySelector('.example-rate span').textContent = rate.toFixed(2);
+        buttons.forEach(button => button.addEventListener('click', () => display(button.textContent)));
+        display('USD');
+        controls.hidden = false;
       }
+      const position = document.getElementById('fairbook');
+      if (position && window.Intl) setupPosition(position);
+
       // Render the source text as text nodes, including when editing excerpts in index.md.
       document.querySelectorAll('.snippet code').forEach(block => {
         const lines = block.textContent.split('\n');
