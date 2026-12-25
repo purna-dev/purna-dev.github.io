@@ -13,14 +13,14 @@ contributions:
   - title: Finding non-compliant resources
     short: MCP tool
     project: Cloud Control Plane
-    description: The inventory report gave teams a compliance score. To help them find the resources behind that number, I proposed an MCP tool that fetches the IDs in one query and groups them by owner and cloud provider.
-    tests: https://github.com/purna-dev/cloud-control-plane/blob/4496066fb6a93e7c0c2c110c90d62474753f7fc6/tests/integration/test_m4_apis_and_mcp.py#L242-L283
+    description: The report gave teams a compliance score. To see which resources needed attention, they had to sift through the inventory. A new MCP tool fetches the affected IDs in one query and groups them by owner and cloud provider.
+    tests: https://github.com/arvenugopal/cloud-control-plane/blob/6155c7ce3a383fb0b1398efb8e41be1e9ef7b8b8/tests/integration/test_m4_apis_and_mcp.py#L242-L283
     detail: 25 tests passed locally
-    status: 'PR #12'
+    status: 'Merged #12'
     url: https://github.com/arvenugopal/cloud-control-plane/pull/12
     file: services/inventory/mcp.py
     line: 154
-    source: https://github.com/purna-dev/cloud-control-plane/blob/4496066fb6a93e7c0c2c110c90d62474753f7fc6/services/inventory/mcp.py#L154-L158
+    source: https://github.com/arvenugopal/cloud-control-plane/blob/6155c7ce3a383fb0b1398efb8e41be1e9ef7b8b8/services/inventory/mcp.py#L154-L158
     code: |-
       by_owner_and_cloud: dict[str, dict[str, list[str]]] = {}
       for resource_owner, provider, resource_id in db.execute(stmt):
@@ -29,15 +29,15 @@ contributions:
       return {"by_owner": by_owner_and_cloud}
   - title: Pagination for the inventory API
     project: Cloud Control Plane
-    description: A default page size would silently cut off results for existing clients. My patch makes pagination optional, applies filters first and sorts by resource ID so callers get a predictable order.
-    tests: https://github.com/purna-dev/cloud-control-plane/blob/f37efada6a2d99ff3e78efeb2a3d005799145f61/tests/integration/test_inventory_pagination.py#L40-L154
+    description: Adding a default page size would have silently cut off results for existing clients. The API now filters the results, sorts them by resource ID and then applies the requested limit and offset. Leave out both and you still get every match.
+    tests: https://github.com/arvenugopal/cloud-control-plane/blob/335a44ecd6b51f42a3e4cf928c93f948b4cebdbb/tests/integration/test_inventory_pagination.py#L40-L154
     detail: 47 tests passed locally
-    status: 'PR #11'
+    status: 'Merged #11'
     url: https://github.com/arvenugopal/cloud-control-plane/pull/11
     short: Pagination
     file: services/inventory/app.py
     line: 106
-    source: https://github.com/purna-dev/cloud-control-plane/blob/f37efada6a2d99ff3e78efeb2a3d005799145f61/services/inventory/app.py#L106-L111
+    source: https://github.com/arvenugopal/cloud-control-plane/blob/335a44ecd6b51f42a3e4cf928c93f948b4cebdbb/services/inventory/app.py#L106-L111
     code: |-
       limit: int | None = Query(
           default=None,
@@ -45,6 +45,24 @@ contributions:
           le=1000,
           description="Maximum resources to return (1–1000). Omit to return all matches.",
       ),
+  - title: Catching missing podcast numbers
+    short: RSS
+    project: Hono Feed
+    description: An empty season tag from a CMS could put “undefined” in the RSS feed. The validator now points to the missing number before export. Both season and episode tags are optional, and zero is still a valid number.
+    tests: https://github.com/betterlib/hono-feed/blob/c0a7efa6f33757ddbb545f31c93e44140ecce3dd/src/validate.test.ts#L412-L422
+    detail: 754 tests passed locally
+    status: 'Merged #264'
+    url: https://github.com/betterlib/hono-feed/pull/264
+    file: src/validate.ts
+    line: 92
+    source: https://github.com/betterlib/hono-feed/blob/c0a7efa6f33757ddbb545f31c93e44140ecce3dd/src/validate.ts#L92-L97
+    code: |-
+      for (const field of ['podcastSeason', 'podcastEpisode'] as const) {
+        const tag = item.podcast[field]
+        if (tag && tag.number === undefined) {
+          throw new TypeError(`hono-feed: item[${i}].podcast.${field}.number is required`)
+        }
+      }
 
 projects:
   - title: Job Listings API
