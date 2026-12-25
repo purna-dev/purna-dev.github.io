@@ -87,8 +87,8 @@
       [data-theme="dark"] :focus-visible { outline-color:var(--accent) }
       [data-theme="dark"] ::selection { background:#395773; color:white }
       [data-theme="dark"] .skip-link { background:var(--surface-container) }
-      [data-theme="dark"] .filter-chip[aria-pressed=true] { color:var(--surface) }
-      [data-theme="dark"] .filter-chip:not(:hover)[aria-pressed=false] { box-shadow:inset 0 0 0 1px #64899c }
+      [data-theme="dark"] .scenario-controls button[aria-pressed=true] { color:var(--surface) }
+      [data-theme="dark"] .scenario-controls button:not(:hover)[aria-pressed=false] { box-shadow:inset 0 0 0 1px #64899c }
       [data-theme="dark"] .riverfront {
         color:#9ec5d8; --clouds:#3b586b; --skyline:#203b50; --quays:#315267;
         --ghat:#49758b; --water:#4c7389; --reflection:#f5cb92; --cabin:#182f42; --pier:#42657a;
@@ -122,8 +122,8 @@
         </svg>
       </a>
       <nav aria-label="Main">
-        {% if page.contributions.size > 0 %}<a href="#work"><span class="full-work">Open source</span><span class="short-work">Work</span></a>{% endif %}
         <a href="#projects">Projects</a>
+        {% if page.contributions.size > 0 %}<a href="#work"><span class="full-work">Open source</span><span class="short-work">Work</span></a>{% endif %}
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -232,6 +232,50 @@
         {% endif %}
       </section>
 
+      <section class="chapter" id="projects" aria-labelledby="projects-title">
+        <div class="chapter-head">
+          <h2 id="projects-title">Selected projects</h2>
+          {% if page.projects_note %}<p class="project-caption">{{ page.projects_note | escape }}</p>{% endif %}
+        </div>
+        {% for project in page.projects %}
+        <article class="project-row" id="{{ project.id | escape }}">
+          <div class="project-note">
+            <h3><a href="{{ project.url | escape }}">{{ project.title | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+            <p class="stack">{{ project.stack | join: ' · ' | escape }}</p>
+            <p class="decision">{{ project.description | escape }} {{ project.detail | escape }}</p>
+            <div class="links">
+              <a href="{{ project.code_url | escape }}">{{ project.code_label | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
+              {% if project.tests %}<a href="{{ project.tests | escape }}">Read the tests<span class="sr-only"> for {{ project.title | escape }}</span> <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>{% endif %}
+            </div>
+          </div>
+          {% if project.scenarios.size > 0 %}
+          <div class="example" data-scenarios>
+            <div class="sample-head">
+              <h4>{{ project.example | escape }}</h4>
+              <div class="scenario-controls" role="group" aria-label="{{ project.title | escape }} test scenarios" hidden>
+                {% for scenario in project.scenarios %}
+                <button type="button" aria-controls="{{ project.id | escape }}-case-{{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ scenario.label | escape }}</button>
+                {% endfor %}
+              </div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              {% for scenario in project.scenarios %}
+              <div class="scenario" id="{{ project.id | escape }}-case-{{ forloop.index }}">
+                <h5>{{ scenario.label | escape }}</h5>
+                <dl class="trace">
+                  {% for step in scenario.steps %}
+                  <div><dt>{{ step.label | escape }}</dt><dd>{{ step.value | escape }}</dd></div>
+                  {% endfor %}
+                </dl>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </section>
+
       {% if page.contributions.size > 0 %}
       <section id="work" class="chapter" aria-labelledby="work-title">
         <div class="chapter-head">
@@ -255,7 +299,7 @@
           <figure class="snippet">
             <figcaption>
               <a href="{{ pr.source | escape }}" title="Open these lines on GitHub">{{ pr.file | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
-              {% if pr.tests %}<a class="test-link" href="{{ pr.tests | escape }}" title="Read the integration tests">{{ pr.detail | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>{% else %}<span>{{ pr.detail | escape }}</span>{% endif %}
+              {% if pr.tests %}<a class="test-link" href="{{ pr.tests | escape }}" title="Read the regression tests">{{ pr.detail | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>{% else %}<span>{{ pr.detail | escape }}</span>{% endif %}
             </figcaption>
             <pre><code data-start="{{ pr.line | escape }}">{{ pr.code | escape }}</code></pre>
           </figure>
@@ -263,75 +307,6 @@
         {% endfor %}
       </section>
       {% endif %}
-
-      <section class="chapter" id="projects" aria-labelledby="projects-title">
-        <div class="chapter-head"><h2 id="projects-title">Projects</h2></div>
-        {% for project in page.projects %}
-        <article class="project-row">
-          <div class="project-note">
-            <h3><a href="{{ project.url | escape }}">{{ project.title | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
-            <p class="stack">{{ project.stack | join: ' · ' | escape }}</p>
-            <p class="decision">{{ project.description | escape }} {{ project.detail | escape }}</p>
-            <div class="links">
-              <a href="{{ project.code_url | escape }}">{{ project.code_label | escape }} <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </div>
-          </div>
-          {% if project.demo == 'skills' and page.filter_demo %}
-          {% assign initial_skill = page.filter_demo.skills | first %}
-          <div class="example" id="playground">
-            <div id="filter-demo">
-              <div class="sample-head">
-                <h4>{{ page.filter_demo.title | escape }}</h4>
-                <div class="filter-toolbar" id="filter-controls" role="group" aria-label="Filter example listings by skill" hidden>
-                  {% for skill in page.filter_demo.skills %}
-                  <button class="filter-chip" type="button" data-skill="{{ skill | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="chip-check" aria-hidden="true">✓</span>{{ skill | escape }}</button>
-                  {% endfor %}
-                  <button type="button" class="filter-reset" id="filter-reset">Reset</button>
-                </div>
-              </div>
-              <code id="filter-query">{ skills: { $in: ["{{ initial_skill | escape }}"] } }</code>
-              <p id="filter-status" class="sr-only" role="status">Listings matching {{ initial_skill | escape }}.</p>
-              <ul class="sample-list">
-                {% for sample in page.filter_demo.samples %}
-                <li data-sample-skills="{{ sample.skills | jsonify | escape }}" {% unless sample.skills contains initial_skill %}hidden{% endunless %}>
-                  <span>{{ sample.title | escape }}</span><small>{{ sample.skills | join: ' · ' | escape }}</small>
-                </li>
-                {% endfor %}
-              </ul>
-              <p id="filter-empty" hidden>Choose at least one skill to see matching listings.</p>
-            </div>
-          </div>
-          {% elsif project.demo == 'currency' and page.currency_demo %}
-          {% assign money = page.currency_demo %}
-          {% assign last_price = money.prices_usd | last %}
-          <div class="example" id="fairbook" data-prices="{{ money.prices_usd | jsonify | escape }}" data-shares="{{ money.shares | escape }}" data-rate="{{ money.inr_per_usd | escape }}">
-            <div class="sample-head">
-              <h4>{{ money.title | escape }}</h4>
-              <div class="filter-toolbar" role="group" aria-label="Display currency" hidden>
-                <button type="button" class="filter-chip" aria-pressed="true">USD</button>
-                <button type="button" class="filter-chip" aria-pressed="false">INR</button>
-              </div>
-            </div>
-            <div class="position">
-              <div role="status" aria-atomic="true">
-                <strong id="holding">${{ last_price | times: money.shares }}</strong>
-                <p id="basis">{{ money.shares }} shares × ${{ last_price }}</p>
-              </div>
-              <figure hidden>
-                <svg viewBox="0 0 226 68" aria-hidden="true" fill="none">
-                  <path d="M6 62H220M6 34H220M6 6H220" stroke="var(--line)" stroke-dasharray="3 4"/>
-                  <polyline stroke="var(--primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-                  <circle r="4" fill="var(--accent)"/>
-                </svg>
-                <figcaption></figcaption>
-              </figure>
-            </div>
-            <p class="example-rate">Fixed sample rate · $1 = ₹<span>{{ money.inr_per_usd }}</span></p>
-          </div>
-          {% endif %}
-        </article>
-        {% endfor %}
-      </section>
 
       <section class="chapter" id="experience" aria-labelledby="experience-title">
         <div class="chapter-head"><h2 id="experience-title">Experience</h2></div>
@@ -430,7 +405,7 @@
         scene.classList.add('in-view');
       }
 
-      // Both changes remain readable when scripting is unavailable.
+      // All contributions remain readable when scripting is unavailable.
       const switcher = document.querySelector('.switcher');
       if (switcher) {
         const buttons = [...switcher.querySelectorAll('button')];
@@ -446,47 +421,6 @@
         show(Math.max(selected, 0));
         switcher.hidden = buttons.length < 2;
       }
-      // Render the same stored USD position in either display currency.
-      function setupPosition(sample) {
-        const prices = JSON.parse(sample.dataset.prices);
-        const shares = Number(sample.dataset.shares);
-        const rate = Number(sample.dataset.rate);
-        if (!Array.isArray(prices) || prices.length < 2 ||
-            !prices.concat(shares, rate).every(n => Number.isFinite(n) && n > 0)) return;
-
-        const chart = sample.querySelector('figure');
-        const low = Math.min(...prices);
-        const range = Math.max(...prices) - low;
-        const points = prices.map((price, i) => [
-          6 + 214 * i / (prices.length - 1),
-          range ? 62 - 56 * (price - low) / range : 34
-        ]);
-        chart.querySelector('polyline').setAttribute('points', points.join(' '));
-        const marker = chart.querySelector('circle');
-        marker.setAttribute('cx', 220);
-        marker.setAttribute('cy', points[points.length - 1][1]);
-        chart.hidden = false;
-
-        const controls = sample.querySelector('[role="group"]');
-        const buttons = controls.querySelectorAll('button');
-        function display(currency) {
-          const inr = currency === 'INR';
-          const format = new Intl.NumberFormat(inr ? 'en-IN' : 'en-US', { style: 'currency', currency });
-          const convert = value => format.format(inr ? value * rate : value);
-          const price = prices[prices.length - 1];
-          sample.querySelector('#holding').textContent = convert(price * shares);
-          sample.querySelector('#basis').textContent = shares + (shares === 1 ? ' share' : ' shares') + ' × ' + convert(price);
-          chart.querySelector('figcaption').textContent = prices.length + ' days · ' + convert(prices[0]) + ' → ' + convert(price);
-          buttons.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === currency)));
-        }
-        sample.querySelector('.example-rate span').textContent = rate.toFixed(2);
-        buttons.forEach(button => button.addEventListener('click', () => display(button.textContent)));
-        display('USD');
-        controls.hidden = false;
-      }
-      const position = document.getElementById('fairbook');
-      if (position && window.Intl) setupPosition(position);
-
       // Render the source text as text nodes, including when editing excerpts in index.md.
       document.querySelectorAll('.snippet code').forEach(block => {
         const lines = block.textContent.split('\n');
@@ -495,12 +429,12 @@
           const row = document.createElement('span');
           row.className = 'source-line';
           row.dataset.number = Number(block.dataset.start) + i;
-          const pattern = /("[^"]*"|\b(?:return|for|in|None|False|True|dict|list|str|int|Query|\d+)\b)/g;
+          const pattern = /("[^"]*"|\b(?:return|for|in|if|is|not|and|while|break|const|None|False|True|dict|list|str|int|Query|\d+)\b)/g;
           for (const piece of line.split(pattern)) {
             if (!piece) continue;
-            if (/^(return|for|in)$/.test(piece) || /^"|^(None|False|True|dict|list|str|int|Query|\d+)$/.test(piece)) {
+            if (/^(return|for|in|if|is|not|and|while|break|const)$/.test(piece) || /^"|^(None|False|True|dict|list|str|int|Query|\d+)$/.test(piece)) {
               const token = document.createElement('span');
-              token.className = piece.startsWith('"') ? 'string' : /^(return|for|in)$/.test(piece) ? 'keyword' : 'type';
+              token.className = piece.startsWith('"') ? 'string' : /^(return|for|in|if|is|not|and|while|break|const)$/.test(piece) ? 'keyword' : 'type';
               token.textContent = piece;
               row.append(token);
             } else {
