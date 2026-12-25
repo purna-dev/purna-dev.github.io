@@ -6,6 +6,47 @@
   <title>{{ page.full_name | escape }} — {{ page.role | escape }}</title>
   <meta name="description" content="{{ page.intro | escape }}">
   <meta name="theme-color" content="#f8f9f7">
+  <script>
+    // Resolve the palette before the first paint. Only an explicit choice is saved.
+    (() => {
+      const root = document.documentElement;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const key = 'portfolio-theme';
+      const bar = document.querySelector('meta[name="theme-color"]');
+      let choice;
+      try { choice = localStorage.getItem(key); } catch {}
+
+      function apply() {
+        const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+        root.dataset.theme = dark ? 'dark' : 'light';
+        bar.content = dark ? '#101d29' : '#f8f9f7';
+        const button = document.getElementById('theme-switch');
+        if (button) {
+          button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', button.title);
+        }
+      }
+
+      apply();
+      system.addEventListener('change', apply);
+      window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) {
+          choice = event.newValue;
+          apply();
+        }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        const button = document.getElementById('theme-switch');
+        apply();
+        button.addEventListener('click', () => {
+          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          apply();
+          try { localStorage.setItem(key, choice); } catch {}
+        });
+        button.hidden = false;
+      });
+    })();
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ page.full_name | escape }} — {{ page.role | escape }}">
   <meta property="og:description" content="{{ page.intro | escape }}">
@@ -14,6 +55,47 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23243846'/%3E%3Cpath d='M23 47V17h12a10 10 0 0 1 0 20H23' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision | default: 'river-2' }}">
   <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.github.build_revision | default: 'river-2' }}" defer></script>
+  <style>
+    .night, .short-work { display:none }
+    .site-header { flex-wrap:wrap; gap:clamp(8px,1.7vw,22px) }
+    .site-header nav { margin-left:auto }
+    #theme-switch {
+      display:grid; place-items:center; width:44px; height:44px;
+      border-radius:50%; color:var(--primary); margin-right:-4px;
+    }
+    [data-theme] #theme-switch[hidden] { display:grid!important; visibility:hidden }
+    #theme-switch .icon {
+      width:36px; height:36px; padding:8px; border-radius:50%;
+      background:var(--surface-container); transition:transform .18s var(--ease);
+    }
+    #theme-switch:hover .icon { transform:rotate(-15deg); box-shadow:0 0 0 1px var(--primary) }
+    @media (max-width:445px) {
+      .short-work { display:inline }
+      .full-work { display:none }
+      .site-header nav { gap:clamp(8px,2.6vw,12px) }
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme:dark;
+        --surface:#101d29; --surface-container:#1a2e3e;
+        --ink:#f3f3ec; --body:#c6d5dd; --muted:#a5bbc9;
+        --line:#344c5c; --primary:#93d0e8; --accent:#ffb77c;
+      }
+      [data-theme="dark"] .day { display:none }
+      [data-theme="dark"] .night { display:inline }
+      [data-theme="dark"] #theme-switch { color:#ffd39a }
+      [data-theme="dark"] :focus-visible { outline-color:var(--accent) }
+      [data-theme="dark"] ::selection { background:#395773; color:white }
+      [data-theme="dark"] .skip-link { background:var(--surface-container) }
+      [data-theme="dark"] .filter-chip[aria-pressed=true] { color:var(--surface) }
+      [data-theme="dark"] .filter-chip:not(:hover)[aria-pressed=false] { box-shadow:inset 0 0 0 1px #64899c }
+      [data-theme="dark"] .riverfront {
+        color:#9ec5d8; --clouds:#3b586b; --skyline:#203b50; --quays:#315267;
+        --ghat:#49758b; --water:#4c7389; --reflection:#f5cb92; --cabin:#182f42; --pier:#42657a;
+      }
+    }
+    @media print { #theme-switch { display:none } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,12 +122,22 @@
         </svg>
       </a>
       <nav aria-label="Main">
-        {% if page.contributions.size > 0 %}<a href="#work">Open source</a>{% endif %}
+        {% if page.contributions.size > 0 %}<a href="#work"><span class="full-work">Open source</span><span class="short-work">Work</span></a>{% endif %}
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button type="button" id="theme-switch" hidden>
+        <svg class="icon day" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          <path d="M17 3v5m-2.5-2.5h5" stroke-width="1.5"/>
+        </svg>
+        <svg class="icon night" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+      </button>
     </header>
     <main id="main">
       <section class="hero{% if page.location contains 'Kolkata' %} with-river{% endif %}" id="intro" aria-labelledby="hero-title">
@@ -73,16 +165,21 @@
                 <path d="M13 182h287M12 188h288M14 185h286" stroke-width="2"/>
                 <path d="M101 180v-8h-4m67 8v-8h-4m63 8v-8h-4m65 8v-8h-4M127 90v-6m13 6v-6" stroke-width="1.25"/>
                 <path fill="currentColor" d="M119 189h29l-5 7v16h-18v-16ZM121 211h26v5h-26Z"/>
-                <path d="M128 196v13m3-13v13m3-13v13" stroke="#b5c8c9" stroke-width="1.2"/>
+                <path d="M128 196v13m3-13v13m3-13v13" stroke="var(--pier,#b5c8c9)" stroke-width="1.2"/>
               </g>
               <g id="gull" stroke-width="2.4"><path class="wings" d="M-10-3Q-4-4 0 2 3-6 11-7"/></g>
               <g id="ghat" fill="currentColor" stroke="none">
                 <path d="M0 23V11h4V7h3a9 9 0 0 1 7-6l1-5 1 5a9 9 0 0 1 7 6h3v4h4v12Z"/>
-                <path d="M5 22v-7m5 7v-7m5 7v-7m5 7v-7m5 7v-7" stroke="#f7f8f6" stroke-width="2"/>
+                <path d="M5 22v-7m5 7v-7m5 7v-7m5 7v-7m5 7v-7" stroke="var(--cabin,#f7f8f6)" stroke-width="2"/>
               </g>
             </defs>
-            <circle class="sun" cx="395" cy="97" r="64" fill="#e99858" stroke="none"/>
-            <g stroke="#b6c9ce" stroke-width="1.4">
+            <g class="night" stroke="none" fill="#ffe0aa">
+              <path d="M393 24a43 43 0 1 0 36 65 46 46 0 0 1-36-65Z"/>
+              <path d="M102 33v10m-5-5h10m186 39v8m-4-4h8m224-60v10m-5-5h10" stroke="#f6d5a6" stroke-width="1.8"/>
+              <path d="M44 58h.1M155 60h.1M272 21h.1M331 38h.1M442 58h.1M490 82h.1M562 52h.1" stroke="#b2d9ed" stroke-width="3"/>
+            </g>
+            <circle class="sun day" cx="395" cy="97" r="64" fill="#e99858" stroke="none"/>
+            <g stroke="var(--clouds,#b6c9ce)" stroke-width="1.4">
               <path d="M29 87h61m-48-6h23m158 6h44m-17 6h32m167-42h49m-25 6h63m-20 6h15M302 60h42m-17 5h41"/>
               <path d="M78 114h48m-22-6h19m199-2h54m-13 6h34m112-10h56m-16 6h28" opacity=".72"/>
             </g>
@@ -91,32 +188,33 @@
               <g transform="translate(34 14) scale(.72) rotate(14)"><path class="wings trailing" d="M-10-3Q-4-4 0 2 3-6 11-7" stroke-width="2.5"/></g>
               <use href="#gull" transform="translate(-30 23) scale(.62)"/>
             </g>
-            <g fill="#cfddde" stroke="none">
+            <g fill="var(--skyline,#cfddde)" stroke="none">
               <path d="M12 211v-41h17v-24h6v-4h12v5h6v39h12v-50h5v-6h7v-18h2v18h5v6h6v25h22v17h33v-9h12v-15h9v-8h14v20h17v7h6v-23h19v5h8v42h35v-15h21v-11h13v21h46v-15h8v-22h7v-5h10v-6h3v6h9v8h6v32h13v-26h8v-36h8v-6h13v8h3v41h13v-21h17v9h26v16h11v-41h8v-11h12v7h4v34h21v-19h15v-10h9v8h7v46h13v-21h12v42Z"/>
             </g>
-            <g fill="#8caab1" stroke="none">
+            <g fill="var(--quays,#8caab1)" stroke="none">
               <path d="M11 214v-24h27v-15h11v14h27v-3h20v17h36v-13h27v7h22v-17h17v12h17v-9h10v12h36v-12h17v14h37v-9h17v4h53v-11h23v20h32v-14h39v-8h18v16h36v-10h37v14h17v15Z"/>
             </g>
-            <g color="#567a85">
+            <g color="var(--ghat,#567a85)">
               <use href="#ghat" x="47" y="175"/>
               <use href="#ghat" x="512" y="179"/>
               <path d="M14 213v-13q8-9 16-4 10-15 20-1h40q13-15 21 2l18 1v16M472 212v-12h22q11-14 21-1h29q6-12 16-3 8-13 19 1l8 1v15" stroke="none" fill="currentColor"/>
             </g>
+            <path class="night" d="M28 202h3m4 0h3m55 1h2m65-2h3m27-7h2m5 0h2m11 5h3m45-7h3m40 8h3m14-4h3m34-4h3m5 0h3m5 0h3m24 10h4m42-5h3m4 0h3m27 3h3m51-2h3m29 3h3" stroke="#f5c88a" stroke-width="2.5"/>
             <path d="M0 214h600" stroke-width="1.5"/>
             <use href="#cantilever"/><use href="#cantilever" transform="translate(600 0) scale(-1 1)"/>
-            <g stroke="#8da8ae" stroke-width="1.7">
+            <g stroke="var(--water,#8da8ae)" stroke-width="1.7">
               <path d="M19 220h77m14 3h44m24-3h84m21 3h42m93-3h42m7 4h25m11-4h78M7 234h52m21 7h73m-24-9h59m-16 12h60m100-4h38m56-3h81m26-3h37m-97 11h45m-358 9h35m12 5h38m48-5h67m50-4h30m-189 18h16m60-1h42"/>
               <g class="ripples">
                 <path d="M49 226h76m-25 3h45m-89 19h34m9 0h26m109-20h35m20 2h25m166-1h70m-36 11h47m-131 15h38m-355 1h24m187-8h14m-92 17h29m75-6h42"/>
-                <path stroke="#dd9157" stroke-width="2.1" d="M344 219h96m-73 5h49m8 0h16m-89 6h45m9 0h22m-52 5h42m-64 7h27m8 0h35m-45 6h28m-7 6h19m-40 2h13m-5 8h22m-19 6h8"/>
+                <path stroke="var(--reflection,#dd9157)" stroke-width="2.1" d="M344 219h96m-73 5h49m8 0h16m-89 6h45m9 0h22m-52 5h42m-64 7h27m8 0h35m-45 6h28m-7 6h19m-40 2h13m-5 8h22m-19 6h8"/>
               </g>
             </g>
             <g class="crossing" transform="translate(230 0)">
               <path d="M-97 249h57m-30 5h36m13-2h41m0-3h36" stroke="#698b96" stroke-width="1.8"/>
               <g class="ferry" stroke-width="2">
-                <path d="M-42 232v-14h50l9 14M-15 218v-9h18l5 9m-17-9v-9m-2 8h19m-54 10h57" fill="#f7f8f6"/>
+                <path d="M-42 232v-14h50l9 14M-15 218v-9h18l5 9m-17-9v-9m-2 8h19m-54 10h57" fill="var(--cabin,#f7f8f6)"/>
                 <path d="M-36 223h32v6h-32Zm38 0h5l3 6H2Z" fill="currentColor" stroke="none"/>
-                <path d="M-28 222v8m8-8v8m8-8v8" stroke="#f7f8f6" stroke-width="1.7"/>
+                <path d="M-28 222v8m8-8v8m8-8v8" stroke="var(--cabin,#f7f8f6)" stroke-width="1.7"/>
                 <path d="M-51 232h72l17-5-12 17h-66Z" fill="currentColor"/>
                 <path d="M-44 236h61l12-3" stroke="#f5b46e"/>
                 <path d="M-9 201h-12l5 3-5 2h12Z" fill="#ce6c31" stroke="none"/>
